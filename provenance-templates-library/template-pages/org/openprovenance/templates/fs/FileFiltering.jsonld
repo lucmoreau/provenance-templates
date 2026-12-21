@@ -35,14 +35,14 @@
       "@type" : "Activity",
       "@id" : "var:filtering",
       "tmpl:endTime" : [ {
-        "@id" : "var:endTime"
+        "@id" : "var:end"
       } ],
       "var:aprops" : [ {
         "@id" : "var:avalues"
       } ],
       "type" : [ "fs:SelectingData" ],
       "tmpl:startTime" : [ {
-        "@id" : "var:startTime"
+        "@id" : "var:start"
       } ]
     }, {
       "@type" : "Agent",

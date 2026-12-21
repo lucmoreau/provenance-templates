@@ -9,8 +9,8 @@
         "atype" :                   [[{"@id" : "fs:AssessingPerformance"}]],
         "oprops":                   [[{"@id": "fs:createdAt"},{"@id": "prov:value"},      {"@id" : "var:oprops"}]],
         "ovalues":                  [[{"@id": "var:time"},    {"@id": "var:score_value"}, {"@id" : "var:ovalues"}]],
-        "start" :                   [{"@id" : "var:startTime"}],
-        "end" :                     [{"@id" : "var:endTime"}],
+        "start" :                   [{"@id" : "var:start"}],
+        "end" :                     [{"@id" : "var:end"}],
 
         "aprops":                   [{"@id" : "var:aprops"}],
         "avalues":                  [{"@id" : "var:avalues"}],

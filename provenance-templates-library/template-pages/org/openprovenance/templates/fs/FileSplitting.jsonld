@@ -48,14 +48,14 @@
       "@type" : "Activity",
       "@id" : "var:splitting",
       "tmpl:endTime" : [ {
-        "@id" : "var:endTime"
+        "@id" : "var:end"
       } ],
       "var:aprops" : [ {
         "@id" : "var:avalues"
       } ],
       "type" : [ "fs:SplittingData" ],
       "tmpl:startTime" : [ {
-        "@id" : "var:startTime"
+        "@id" : "var:start"
       } ]
     }, {
       "@type" : "Agent",

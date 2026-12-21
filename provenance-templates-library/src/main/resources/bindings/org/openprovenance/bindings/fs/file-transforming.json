@@ -9,8 +9,8 @@
         "ovalues":                  [[{"@id" : "var:time"},     {"@id": "var:filename"}, {"@id" : "var:path"}, {"@id" : "var:ovalues"}]],
         "otype" :                   [[{"@id" : "fs:DataFile"}]],
         "atype" :                   [[{"@id" : "fs:TransformingData"}]],
-        "start" :                   [{"@id" : "var:startTime"}],
-        "end" :                     [{"@id" : "var:endTime"}],
+        "start" :                   [{"@id" : "var:start"}],
+        "end" :                     [{"@id" : "var:end"}],
 
 
         "aprops":                   [{"@id" : "var:aprops"}],

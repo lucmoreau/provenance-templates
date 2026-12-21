@@ -38,14 +38,14 @@
       "@type" : "Activity",
       "@id" : "var:merging",
       "tmpl:endTime" : [ {
-        "@id" : "var:endTime"
+        "@id" : "var:end"
       } ],
       "var:aprops" : [ {
         "@id" : "var:avalues"
       } ],
       "type" : [ "fs:MergingData" ],
       "tmpl:startTime" : [ {
-        "@id" : "var:startTime"
+        "@id" : "var:start"
       } ]
     }, {
       "@type" : "Agent",

@@ -7,8 +7,8 @@
         "transforming" :             [  {"@id" : "var:merging"}],
         "otype" :                    [[ {"@id" : "fs:DataFile"}]],
         "atype" :                    [[ {"@id" : "fs:MergingData"}]],
-        "start" :                    [  {"@id" : "var:startTime"}],
-        "end" :                      [  {"@id" : "var:endTime"}],
+        "start" :                    [  {"@id" : "var:start"}],
+        "end" :                      [  {"@id" : "var:end"}],
         "oprops":                    [[ {"@id": "fs:filename"},  {"@id" : "fs:path"},  {"@id" : "var:oprops"}  ]],
         "ovalues":                   [[ {"@id": "var:filename"}, {"@id" : "var:path"}, {"@id" : "var:ovalues"} ]],
 

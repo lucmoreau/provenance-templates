@@ -10,7 +10,7 @@ prefix var <http://openprovenance.org/var#>
 entity(var:file)
 entity(var:method)
 entity(var:filtered_file,[prov:type = 'fs:DataFile', fs:filename = 'var:filename', fs:path = 'var:path', var:oprops = 'var:ovalues'])
-activity(var:filtering,-,-,[prov:type = 'fs:SelectingData', tmpl:endTime = 'var:endTime', var:aprops = 'var:avalues', tmpl:startTime = 'var:startTime'])
+activity(var:filtering,-,-,[prov:type = 'fs:SelectingData', tmpl:endTime = 'var:end', var:aprops = 'var:avalues', tmpl:startTime = 'var:start'])
 agent(var:engineer)
 used(var:filtering,var:file,-)
 wasGeneratedBy(var:filtered_file,var:filtering,-)

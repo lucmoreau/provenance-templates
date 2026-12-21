@@ -57,14 +57,14 @@
       "@type" : "Activity",
       "@id" : "var:approving",
       "tmpl:endTime" : [ {
-        "@id" : "var:endTime"
+        "@id" : "var:end"
       } ],
       "var:aprops" : [ {
         "@id" : "var:avalues"
       } ],
       "type" : [ "fs:ApprovingPipeline" ],
       "tmpl:startTime" : [ {
-        "@id" : "var:startTime"
+        "@id" : "var:start"
       } ]
     }, {
       "@type" : "Agent",

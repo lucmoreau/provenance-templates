@@ -38,14 +38,14 @@
       "@type" : "Activity",
       "@id" : "var:transforming",
       "tmpl:endTime" : [ {
-        "@id" : "var:endTime"
+        "@id" : "var:end"
       } ],
       "var:aprops" : [ {
         "@id" : "var:avalues"
       } ],
       "type" : [ "fs:TransformingData" ],
       "tmpl:startTime" : [ {
-        "@id" : "var:startTime"
+        "@id" : "var:start"
       } ]
     }, {
       "@type" : "Agent",
