@@ -23,5 +23,5 @@
   <line x1="30" y1="29" x2="41" y2="29" stroke="#A5B4FC" stroke-width="1.2"/>
 </symbol>
 </defs>
-<use href="#icon-org.openprovenance.templates.fs.FileMerging" xlink:href="#icon-org.openprovenance.templates.fs.FileMerging" width="50" height="50"/>
+<use href="#icon-org.openprovenance.templates.fs.FileMerging" xlink:href="#icon-org.openprovenance.templates.fs.FileMerging" width="48" height="48"/>
 </svg>
