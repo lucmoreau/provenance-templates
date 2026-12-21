@@ -1,0 +1,27 @@
+document
+prefix openprov <https://openprovenance.org/ns/openprov#>
+bundle vargen:b
+prefix vargen <http://openprovenance.org/vargen#>
+prefix openprov <https://openprovenance.org/ns/openprov#>
+prefix var <http://openprovenance.org/var#>
+prefix ptm <http://openprovenance.org/ns/ptm#>
+
+entity(var:template1)
+entity(var:template2)
+entity(var:document,[prov:type = 'ptm:ProvDocument', ptm:createdAt = 'var:time'])
+entity(var:provenance,[prov:type = 'ptm:CompactBindings', ptm:createdAt = 'var:time'])
+activity(vargen:merging,-,-,[prov:type = 'ptm:MergingTemplates'])
+agent(var:agent)
+used(vargen:merging,var:template1,-)
+used(vargen:merging,var:template2,-)
+wasGeneratedBy(var:document,vargen:merging,-)
+wasGeneratedBy(var:provenance,vargen:merging,-)
+wasDerivedFrom(var:document, var:template1, vargen:merging, -, -)
+wasDerivedFrom(var:provenance, var:template1, vargen:merging, -, -)
+wasDerivedFrom(var:document, var:template2, vargen:merging, -, -)
+wasDerivedFrom(var:provenance, var:template2, vargen:merging, -, -)
+wasAssociatedWith(vargen:merging,var:agent,-)
+wasAttributedTo(var:document, var:agent,[openprov:activity = 'vargen:merging'])
+wasAttributedTo(var:provenance, var:agent,[openprov:activity = 'vargen:merging'])
+endBundle
+endDocument

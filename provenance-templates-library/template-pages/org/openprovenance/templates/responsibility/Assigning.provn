@@ -1,0 +1,34 @@
+document
+prefix vargen <http://openprovenance.org/vargen#>
+prefix tmpl <http://openprovenance.org/ns/tmpl#>
+prefix resp <http://openprovenance.org/ns/responsibility#>
+prefix var <http://openprovenance.org/var#>
+prefix openprov <https://openprovenance.org/ns/openprov#>
+prefix provext <https://openprovenance.org/ns/provext#>
+bundle vargen:b
+prefix vargen <http://openprovenance.org/vargen#>
+prefix tmpl <http://openprovenance.org/ns/tmpl#>
+prefix openprov <https://openprovenance.org/ns/openprov#>
+prefix var <http://openprovenance.org/var#>
+prefix resp <http://openprovenance.org/ns/responsibility#>
+
+entity(var:e)
+entity(var:e0)
+entity(var:e1,[var:eprops1 = 'var:evalues1'])
+activity(var:assigning,-,-,[prov:type = 'resp:Assigning', var:aprops = 'var:avalues'])
+agent(var:ag0)
+agent(var:ag)
+agent(var:ag1,[var:agprops1 = 'var:agvalues1'])
+used(var:usd2;var:assigning,var:ag0,-,[prov:role = 'resp:asAgent', var:uprops2 = 'var:uvalues2'])
+used(var:usd1;var:assigning,var:e0,-,[prov:role = 'openprov:asItem', var:uprops1 = 'var:uvalues1'])
+wasGeneratedBy(var:gen2;var:ag1,var:assigning,-,[tmpl:time = 'var:time'])
+wasGeneratedBy(var:gen1;var:e1,var:assigning,-,[tmpl:time = 'var:time'])
+wasDerivedFrom(var:der1;var:e1, var:e0, var:assigning, var:gen1, var:usd1,[prov:type = 'resp:Assigning', var:dprops1 = 'var:dvalues1'])
+wasDerivedFrom(var:der2;var:ag1, var:ag0, var:assigning, var:gen2, var:usd2,[prov:type = 'resp:Assigning', var:dprops2 = 'var:dvalues2'])
+wasAttributedTo(var:attr;var:e1, var:ag1,[prov:type = 'resp:Assigning', openprov:agentDerivation = 'var:der2', var:attrprops = 'var:attrvalues', openprov:entityDerivation = 'var:der1', openprov:activity = 'var:assigning'])
+provext:specializationOf(var:spec1;var:e1,var:e,[openprov:previousEntity = 'var:e0', openprov:specialization = 'var:spec0', openprov:derivation = 'var:der1'])
+provext:specializationOf(var:spec3;var:ag1,var:ag,[openprov:previousEntity = 'var:ag0', openprov:specialization = 'var:spec2', openprov:derivation = 'var:der2'])
+provext:specializationOf(var:spec0;var:e0,var:e)
+provext:specializationOf(var:spec2;var:ag0,var:ag)
+endBundle
+endDocument

@@ -1,0 +1,74 @@
+{
+  "@context" : [ {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "vargen" : "http://openprovenance.org/vargen#",
+    "tmpl" : "http://openprovenance.org/ns/tmpl#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "phys" : "http://openprovenance.org/ns/phys#",
+    "var" : "http://openprovenance.org/var#"
+  }, "https://openprovenance.org/prov-jsonld/context.jsonld" ],
+  "@graph" : [ {
+    "@type" : "Bundle",
+    "@context" : [ {
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "vargen" : "http://openprovenance.org/vargen#",
+      "tmpl" : "http://openprovenance.org/ns/tmpl#",
+      "prov" : "http://www.w3.org/ns/prov#",
+      "phys" : "http://openprovenance.org/ns/phys#",
+      "var" : "http://openprovenance.org/var#"
+    }, "https://openprovenance.org/prov-jsonld/context.jsonld" ],
+    "@id" : "vargen:b",
+    "@graph" : [ {
+      "@type" : "Entity",
+      "@id" : "var:entity",
+      "type" : [ "var:type" ],
+      "var:eprops" : [ {
+        "@id" : "var:evalues"
+      } ]
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:entity0",
+      "var:eprops0" : [ {
+        "@id" : "var:evalues0"
+      } ],
+      "phys:lkl" : [ {
+        "@id" : "var:location"
+      } ]
+    }, {
+      "@type" : "Activity",
+      "@id" : "var:activity",
+      "var:aprops" : [ {
+        "@id" : "var:avalues"
+      } ],
+      "type" : [ "phys:RegisteringEntity" ]
+    }, {
+      "@type" : "Generation",
+      "entity" : "var:entity",
+      "activity" : "var:activity",
+      "var:gprops" : [ {
+        "@id" : "var:gvalues"
+      } ],
+      "tmpl:time" : [ {
+        "@id" : "var:gtime"
+      } ]
+    }, {
+      "@type" : "Generation",
+      "entity" : "var:entity0",
+      "activity" : "var:activity",
+      "tmpl:time" : [ {
+        "@id" : "var:gtime"
+      } ],
+      "var:gprops0" : [ {
+        "@id" : "var:gvalues0"
+      } ]
+    }, {
+      "@type" : "Specialization",
+      "@id" : "var:spec1",
+      "specificEntity" : "var:entity0",
+      "generalEntity" : "var:entity",
+      "var:sprops1" : [ {
+        "@id" : "var:svalues1"
+      } ]
+    } ]
+  } ]
+}

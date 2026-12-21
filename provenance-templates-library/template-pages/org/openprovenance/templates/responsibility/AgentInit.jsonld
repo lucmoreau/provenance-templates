@@ -1,0 +1,74 @@
+{
+  "@context" : [ {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "vargen" : "http://openprovenance.org/vargen#",
+    "tmpl" : "http://openprovenance.org/ns/tmpl#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "phys" : "http://openprovenance.org/ns/phys#",
+    "var" : "http://openprovenance.org/var#"
+  }, "https://openprovenance.org/prov-jsonld/context.jsonld" ],
+  "@graph" : [ {
+    "@type" : "Bundle",
+    "@context" : [ {
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "vargen" : "http://openprovenance.org/vargen#",
+      "tmpl" : "http://openprovenance.org/ns/tmpl#",
+      "prov" : "http://www.w3.org/ns/prov#",
+      "phys" : "http://openprovenance.org/ns/phys#",
+      "var" : "http://openprovenance.org/var#"
+    }, "https://openprovenance.org/prov-jsonld/context.jsonld" ],
+    "@id" : "vargen:b",
+    "@graph" : [ {
+      "@type" : "Activity",
+      "@id" : "var:activity",
+      "var:aprops" : [ {
+        "@id" : "var:avalues"
+      } ],
+      "type" : [ "phys:RegisteringAgent" ]
+    }, {
+      "@type" : "Agent",
+      "@id" : "var:agent0",
+      "var:agprops0" : [ {
+        "@id" : "var:agvalues0"
+      } ],
+      "phys:lkl" : [ {
+        "@id" : "var:location"
+      } ]
+    }, {
+      "@type" : "Agent",
+      "@id" : "var:agent",
+      "var:agprops" : [ {
+        "@id" : "var:agvalues"
+      } ],
+      "type" : [ "var:type" ]
+    }, {
+      "@type" : "Generation",
+      "entity" : "var:agent",
+      "activity" : "var:activity",
+      "var:gprops" : [ {
+        "@id" : "var:gvalues"
+      } ],
+      "tmpl:time" : [ {
+        "@id" : "var:gtime"
+      } ]
+    }, {
+      "@type" : "Generation",
+      "entity" : "var:agent0",
+      "activity" : "var:activity",
+      "tmpl:time" : [ {
+        "@id" : "var:gtime"
+      } ],
+      "var:gprops0" : [ {
+        "@id" : "var:gvalues0"
+      } ]
+    }, {
+      "@type" : "Specialization",
+      "@id" : "var:spec1",
+      "specificEntity" : "var:agent0",
+      "generalEntity" : "var:agent",
+      "var:sprops1" : [ {
+        "@id" : "var:svalues1"
+      } ]
+    } ]
+  } ]
+}

@@ -1,0 +1,98 @@
+{
+  "@context" : [ { }, "https://openprovenance.org/ns/openprov.jsonld" ],
+  "@graph" : [ {
+    "@type" : "Bundle",
+    "@context" : [ {
+      "vargen" : "http://openprovenance.org/vargen#",
+      "tmpl" : "http://openprovenance.org/ns/tmpl#",
+      "resp" : "http://openprovenance.org/ns/responsibility#",
+      "phys" : "http://openprovenance.org/ns/phys#",
+      "var" : "http://openprovenance.org/var#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "openprov" : "https://openprovenance.org/ns/openprov#",
+      "prov" : "http://www.w3.org/ns/prov#"
+    }, "https://openprovenance.org/ns/openprov.jsonld" ],
+    "@id" : "vargen:b",
+    "@graph" : [ {
+      "@type" : "Entity",
+      "@id" : "var:item"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:item0"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:item1",
+      "phys:lkw" : [ {
+        "@id" : "var:weight"
+      } ],
+      "phys:massUnit" : [ {
+        "@id" : "var:unit"
+      } ],
+      "var:iprops1" : [ {
+        "@id" : "var:ivalues1"
+      } ]
+    }, {
+      "@type" : "Activity",
+      "@id" : "var:weighing",
+      "type" : [ "phys:Weighing" ]
+    }, {
+      "@type" : "Agent",
+      "@id" : "var:agent"
+    }, {
+      "@type" : "Agent",
+      "@id" : "var:scale"
+    }, {
+      "@type" : "Usage",
+      "activity" : "var:weighing",
+      "entity" : "var:item0",
+      "role" : [ "openprov:asEntity" ]
+    }, {
+      "@type" : "Generation",
+      "entity" : "var:item1",
+      "activity" : "var:weighing",
+      "tmpl:time" : [ {
+        "@id" : "var:time"
+      } ]
+    }, {
+      "@type" : "Derivation",
+      "generatedEntity" : "var:item1",
+      "usedEntity" : "var:item0",
+      "activity" : "var:weighing",
+      "type" : [ "phys:Weighing" ]
+    }, {
+      "@type" : "Association",
+      "activity" : "var:weighing",
+      "agent" : "var:scale",
+      "role" : [ "resp:asInstrument" ]
+    }, {
+      "@type" : "Association",
+      "activity" : "var:weighing",
+      "agent" : "var:agent",
+      "role" : [ "resp:asAgent" ]
+    }, {
+      "@type" : "Attribution",
+      "entity" : "var:item1",
+      "agent" : "var:scale",
+      "activity" : [ "var:weighing" ]
+    }, {
+      "@type" : "Attribution",
+      "entity" : "var:item1",
+      "agent" : "var:agent",
+      "activity" : [ "var:weighing" ]
+    }, {
+      "@type" : "Specialization",
+      "specificEntity" : "var:item1",
+      "generalEntity" : "var:item",
+      "previousEntity" : [ "var:item0" ]
+    }, {
+      "@type" : "Specialization",
+      "specificEntity" : "var:item0",
+      "generalEntity" : "var:item"
+    }, {
+      "@type" : "Delegation",
+      "delegate" : "var:scale",
+      "responsible" : "var:agent",
+      "activity" : "var:weighing"
+    } ]
+  } ]
+}

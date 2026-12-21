@@ -1,0 +1,99 @@
+{
+  "@context" : [ {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "vargen" : "http://openprovenance.org/vargen#",
+    "tmpl" : "http://openprovenance.org/ns/tmpl#",
+    "openprov" : "https://openprovenance.org/ns/openprov#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "var" : "http://openprovenance.org/var#"
+  }, "https://openprovenance.org/ns/openprov.jsonld" ],
+  "@graph" : [ {
+    "@type" : "Bundle",
+    "@context" : [ {
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "vargen" : "http://openprovenance.org/vargen#",
+      "tmpl" : "http://openprovenance.org/ns/tmpl#",
+      "openprov" : "https://openprovenance.org/ns/openprov#",
+      "prov" : "http://www.w3.org/ns/prov#",
+      "var" : "http://openprovenance.org/var#"
+    }, "https://openprovenance.org/ns/openprov.jsonld" ],
+    "@id" : "vargen:b",
+    "@graph" : [ {
+      "@type" : "Entity",
+      "@id" : "var:input"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:plan"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:output",
+      "var:oprops" : [ {
+        "@id" : "var:ovalues"
+      } ],
+      "type" : [ "var:otype" ]
+    }, {
+      "@type" : "Activity",
+      "@id" : "var:transforming",
+      "tmpl:endTime" : [ {
+        "@id" : "var:end"
+      } ],
+      "var:aprops" : [ {
+        "@id" : "var:avalues"
+      } ],
+      "type" : [ "var:atype" ],
+      "tmpl:startTime" : [ {
+        "@id" : "var:start"
+      } ]
+    }, {
+      "@type" : "Agent",
+      "@id" : "var:agent"
+    }, {
+      "@type" : "Usage",
+      "@id" : "var:usd",
+      "activity" : "var:transforming",
+      "entity" : "var:input",
+      "var:uprops" : [ {
+        "@id" : "var:uvalues"
+      } ]
+    }, {
+      "@type" : "Generation",
+      "@id" : "var:gen",
+      "entity" : "var:output",
+      "activity" : "var:transforming",
+      "var:gprops" : [ {
+        "@id" : "var:gvalues"
+      } ]
+    }, {
+      "@type" : "Derivation",
+      "@id" : "var:der",
+      "generatedEntity" : "var:output",
+      "usedEntity" : "var:input",
+      "activity" : "var:transforming",
+      "generation" : "var:gen",
+      "usage" : "var:usd",
+      "var:dprops" : [ {
+        "@id" : "var:dvalues"
+      } ]
+    }, {
+      "@type" : "Association",
+      "@id" : "var:asc",
+      "activity" : "var:transforming",
+      "agent" : "var:agent",
+      "plan" : "var:plan",
+      "var:ascprops" : [ {
+        "@id" : "var:ascvalues"
+      } ]
+    }, {
+      "@type" : "Attribution",
+      "@id" : "var:attr",
+      "entity" : "var:output",
+      "agent" : "var:agent",
+      "association" : [ "var:asc" ],
+      "activity" : [ "var:transforming" ],
+      "var:attrprops" : [ {
+        "@id" : "var:attrvalues"
+      } ],
+      "generation" : [ "var:gen" ]
+    } ]
+  } ]
+}

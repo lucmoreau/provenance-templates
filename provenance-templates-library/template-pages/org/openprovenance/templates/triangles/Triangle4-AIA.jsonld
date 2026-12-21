@@ -1,0 +1,72 @@
+{
+  "@context" : [ {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "vargen" : "http://openprovenance.org/vargen#",
+    "tmpl" : "http://openprovenance.org/ns/tmpl#",
+    "openprov" : "https://openprovenance.org/ns/openprov#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "var" : "http://openprovenance.org/var#"
+  }, "https://openprovenance.org/ns/openprov.jsonld" ],
+  "@graph" : [ {
+    "@type" : "Bundle",
+    "@context" : [ {
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "vargen" : "http://openprovenance.org/vargen#",
+      "tmpl" : "http://openprovenance.org/ns/tmpl#",
+      "openprov" : "https://openprovenance.org/ns/openprov#",
+      "prov" : "http://www.w3.org/ns/prov#",
+      "var" : "http://openprovenance.org/var#"
+    }, "https://openprovenance.org/ns/openprov.jsonld" ],
+    "@id" : "vargen:b",
+    "@graph" : [ {
+      "@type" : "Entity",
+      "@id" : "var:e",
+      "var:eprops" : [ {
+        "@id" : "var:evalues"
+      } ]
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:p"
+    }, {
+      "@type" : "Activity",
+      "@id" : "var:activity",
+      "var:aprops" : [ {
+        "@id" : "var:avalues"
+      } ]
+    }, {
+      "@type" : "Agent",
+      "@id" : "var:ag"
+    }, {
+      "@type" : "Association",
+      "@id" : "var:asc",
+      "activity" : "var:activity",
+      "agent" : "var:ag",
+      "plan" : "var:p",
+      "var:ascprops" : [ {
+        "@id" : "var:ascvalues"
+      } ]
+    }, {
+      "@type" : "Attribution",
+      "@id" : "var:attr",
+      "entity" : "var:e",
+      "agent" : "var:ag",
+      "association" : [ "var:asc" ],
+      "activity" : [ "var:activity" ],
+      "var:attrprops" : [ {
+        "@id" : "var:attrvalues"
+      } ],
+      "invalidation" : [ "var:inv" ]
+    }, {
+      "@type" : "Invalidation",
+      "@id" : "var:inv",
+      "entity" : "var:e",
+      "activity" : "var:activity",
+      "tmpl:time" : [ {
+        "@id" : "var:invtime"
+      } ],
+      "var:invprops" : [ {
+        "@id" : "var:invvalues"
+      } ]
+    } ]
+  } ]
+}

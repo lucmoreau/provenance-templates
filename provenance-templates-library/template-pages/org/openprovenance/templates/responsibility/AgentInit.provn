@@ -1,0 +1,20 @@
+document
+prefix vargen <http://openprovenance.org/vargen#>
+prefix tmpl <http://openprovenance.org/ns/tmpl#>
+prefix phys <http://openprovenance.org/ns/phys#>
+prefix var <http://openprovenance.org/var#>
+prefix provext <https://openprovenance.org/ns/provext#>
+bundle vargen:b
+prefix vargen <http://openprovenance.org/vargen#>
+prefix phys <http://openprovenance.org/ns/phys#>
+prefix tmpl <http://openprovenance.org/ns/tmpl#>
+prefix var <http://openprovenance.org/var#>
+
+activity(var:activity,-,-,[prov:type = 'phys:RegisteringAgent', var:aprops = 'var:avalues'])
+agent(var:agent0,[var:agprops0 = 'var:agvalues0', phys:lkl = 'var:location'])
+agent(var:agent,[prov:type = 'var:type', var:agprops = 'var:agvalues'])
+wasGeneratedBy(var:agent,var:activity,-,[var:gprops = 'var:gvalues', tmpl:time = 'var:gtime'])
+wasGeneratedBy(var:agent0,var:activity,-,[tmpl:time = 'var:gtime', var:gprops0 = 'var:gvalues0'])
+provext:specializationOf(var:spec1;var:agent0,var:agent,[var:sprops1 = 'var:svalues1'])
+endBundle
+endDocument

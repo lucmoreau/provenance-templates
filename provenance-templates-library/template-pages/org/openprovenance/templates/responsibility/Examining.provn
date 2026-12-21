@@ -1,0 +1,32 @@
+document
+prefix vargen <http://openprovenance.org/vargen#>
+prefix tmpl <http://openprovenance.org/ns/tmpl#>
+prefix resp <http://openprovenance.org/ns/responsibility#>
+prefix var <http://openprovenance.org/var#>
+prefix openprov <https://openprovenance.org/ns/openprov#>
+prefix provext <https://openprovenance.org/ns/provext#>
+bundle vargen:b
+prefix vargen <http://openprovenance.org/vargen#>
+prefix tmpl <http://openprovenance.org/ns/tmpl#>
+prefix openprov <https://openprovenance.org/ns/openprov#>
+prefix var <http://openprovenance.org/var#>
+prefix resp <http://openprovenance.org/ns/responsibility#>
+
+entity(var:e)
+entity(var:e0)
+entity(var:e1,[var:eprops1 = 'var:evalues1'])
+activity(var:examining,-,-,[prov:type = 'var:ExaminingType', var:aprops = 'var:avalues'])
+agent(var:agent)
+agent(var:instrument)
+used(var:usd1;var:examining,var:e0,-,[prov:role = 'openprov:asEntity', var:uprops1 = 'var:uvalues1'])
+wasGeneratedBy(var:gen1;var:e1,var:examining,-,[tmpl:time = 'var:time'])
+wasDerivedFrom(var:der1;var:e1, var:e0, var:examining, var:gen1, var:usd1,[prov:type = 'var:ExaminingType', var:dprops = 'var:dvalues'])
+wasAssociatedWith(var:asc2;var:examining,var:instrument,-,[prov:role = 'resp:asInstrument'])
+wasAssociatedWith(var:asc1;var:examining,var:agent,-,[prov:role = 'resp:asAgent'])
+wasAttributedTo(var:attr2;var:e1, var:instrument,[openprov:association = 'var:asc2', openprov:activity = 'var:examining', openprov:generation = 'var:gen1'])
+wasAttributedTo(var:attr1;var:e1, var:agent,[openprov:association = 'var:asc1', openprov:activity = 'var:examining', openprov:generation = 'var:gen1'])
+provext:specializationOf(var:spec1;var:e1,var:e,[openprov:previousEntity = 'var:e0', openprov:specialization = 'var:spec0', openprov:derivation = 'var:der1'])
+provext:specializationOf(var:spec0;var:e0,var:e)
+actedOnBehalfOf(var:del;var:instrument,var:agent,var:examining,[var:delprops = 'var:delvalues'])
+endBundle
+endDocument

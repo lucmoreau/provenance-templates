@@ -1,0 +1,37 @@
+document
+prefix vargen <http://openprovenance.org/vargen#>
+prefix phys <http://openprovenance.org/ns/phys#>
+prefix var <http://openprovenance.org/var#>
+prefix openprov <https://openprovenance.org/ns/openprov#>
+prefix provext <https://openprovenance.org/ns/provext#>
+bundle vargen:b
+prefix vargen <http://openprovenance.org/vargen#>
+prefix phys <http://openprovenance.org/ns/phys#>
+prefix openprov <https://openprovenance.org/ns/openprov#>
+prefix var <http://openprovenance.org/var#>
+
+entity(var:item0)
+entity(var:container1,[prov:type = 'prov:Collection', prov:type = 'var:containerType', var:cprops1 = 'var:cvalues1', phys:sealed = 'var:sealed'])
+entity(var:item1,[var:iprops1 = 'var:ivalues1'])
+entity(var:item)
+entity(var:container)
+entity(var:container0)
+activity(var:adding,-,-,[prov:type = 'phys:AddingItemToContainer', prov:type = 'openprov:InsertingItemIntoCollection'])
+agent(var:packer)
+used(var:usd2;var:adding,var:container0,-,[prov:role = 'openprov:asCollection'])
+used(var:usd1;var:adding,var:item0,-,[prov:role = 'openprov:asMember'])
+wasGeneratedBy(var:gen1;var:item1,var:adding,-,[prov:role = 'openprov:asMember'])
+wasGeneratedBy(var:gen0;var:container1,var:adding,-,[prov:role = 'openprov:asCollection'])
+wasDerivedFrom(var:der3;var:item1, var:item0, var:adding, var:gen1, var:usd1,[prov:type = 'openprov:InsertingInto_Item'])
+wasDerivedFrom(var:der1;var:container1, var:item0, var:adding, var:gen0, var:usd1,[prov:type = 'openprov:InsertingItemIntoCollection'])
+wasDerivedFrom(var:der2;var:container1, var:container0, var:adding, var:gen0, var:usd2,[prov:type = 'openprov:InsertingInto_Collection'])
+wasAssociatedWith(var:asc1;var:adding,var:packer,-)
+wasAttributedTo(var:attr2;var:item1, var:packer)
+wasAttributedTo(var:attr1;var:container1, var:packer,[openprov:association = 'var:asc1', openprov:generation = 'var:gen0', openprov:activity = 'var:adding'])
+provext:specializationOf(var:spec1;var:container1,var:container,[openprov:previousEntity = 'var:container0', openprov:specialization = 'var:spec0', openprov:derivation = 'var:der2'])
+provext:specializationOf(var:spec3;var:item1,var:item,[openprov:previousEntity = 'var:item0', openprov:specialization = 'var:spec2', openprov:derivation = 'var:der3'])
+provext:specializationOf(var:spec0;var:container0,var:container)
+provext:specializationOf(var:spec2;var:item0,var:item)
+provext:hadMember(var:mem;var:container1,var:item1,[openprov:activity = 'var:adding', openprov:itemGeneration = 'var:gen1', openprov:collectionGeneration = 'var:gen0'])
+endBundle
+endDocument

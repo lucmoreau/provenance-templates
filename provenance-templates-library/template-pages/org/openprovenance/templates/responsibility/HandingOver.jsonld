@@ -1,0 +1,126 @@
+{
+  "@context" : [ {
+    "vargen" : "http://openprovenance.org/vargen#",
+    "tmpl" : "http://openprovenance.org/ns/tmpl#",
+    "resp" : "http://openprovenance.org/ns/responsibility#",
+    "var" : "http://openprovenance.org/var#",
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "openprov" : "https://openprovenance.org/ns/openprov#",
+    "prov" : "http://www.w3.org/ns/prov#"
+  }, "https://openprovenance.org/ns/openprov.jsonld" ],
+  "@graph" : [ {
+    "@type" : "Bundle",
+    "@context" : [ {
+      "vargen" : "http://openprovenance.org/vargen#",
+      "tmpl" : "http://openprovenance.org/ns/tmpl#",
+      "resp" : "http://openprovenance.org/ns/responsibility#",
+      "var" : "http://openprovenance.org/var#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "openprov" : "https://openprovenance.org/ns/openprov#",
+      "prov" : "http://www.w3.org/ns/prov#"
+    }, "https://openprovenance.org/ns/openprov.jsonld" ],
+    "@id" : "vargen:b",
+    "@graph" : [ {
+      "@type" : "Entity",
+      "@id" : "var:item0"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:item1",
+      "var:iprops1" : [ {
+        "@id" : "var:ivalues1"
+      } ]
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:item"
+    }, {
+      "@type" : "Activity",
+      "@id" : "var:handingover",
+      "var:aprops" : [ {
+        "@id" : "var:avalues"
+      } ],
+      "type" : [ "resp:HandingOver" ]
+    }, {
+      "@type" : "Agent",
+      "@id" : "var:receiver"
+    }, {
+      "@type" : "Agent",
+      "@id" : "var:giver"
+    }, {
+      "@type" : "Usage",
+      "@id" : "var:usd0",
+      "activity" : "var:handingover",
+      "entity" : "var:item0",
+      "var:uprops1" : [ {
+        "@id" : "var:uvalues1"
+      } ],
+      "role" : [ "openprov:asItem" ]
+    }, {
+      "@type" : "Generation",
+      "@id" : "var:gen1",
+      "entity" : "var:item1",
+      "activity" : "var:handingover",
+      "tmpl:time" : [ {
+        "@id" : "var:time"
+      } ]
+    }, {
+      "@type" : "Derivation",
+      "@id" : "var:der1",
+      "generatedEntity" : "var:item1",
+      "usedEntity" : "var:item0",
+      "activity" : "var:handingover",
+      "generation" : "var:gen1",
+      "usage" : "var:usd0",
+      "type" : [ "resp:HandingOver" ],
+      "var:dprops" : [ {
+        "@id" : "var:dvalues"
+      } ]
+    }, {
+      "@type" : "Association",
+      "@id" : "var:asc0",
+      "activity" : "var:handingover",
+      "agent" : "var:giver",
+      "role" : [ "var:role0" ]
+    }, {
+      "@type" : "Association",
+      "@id" : "var:asc1",
+      "activity" : "var:handingover",
+      "agent" : "var:receiver",
+      "role" : [ "var:role1" ]
+    }, {
+      "@type" : "Attribution",
+      "@id" : "var:attr0",
+      "entity" : "var:item0",
+      "agent" : "var:giver",
+      "association" : [ "var:asc0" ],
+      "activity" : [ "var:handingover" ],
+      "invalidation" : [ "var:inv0" ]
+    }, {
+      "@type" : "Attribution",
+      "@id" : "var:attr1",
+      "entity" : "var:item1",
+      "agent" : "var:receiver",
+      "association" : [ "var:asc1" ],
+      "activity" : [ "var:handingover" ],
+      "type" : [ "var:attrType" ],
+      "generation" : [ "var:gen1" ]
+    }, {
+      "@type" : "Specialization",
+      "@id" : "var:spec1",
+      "specificEntity" : "var:item1",
+      "generalEntity" : "var:item",
+      "previousEntity" : [ "var:item0" ],
+      "specialization" : [ "var:spec0" ],
+      "derivation" : [ "var:der1" ]
+    }, {
+      "@type" : "Specialization",
+      "@id" : "var:spec0",
+      "specificEntity" : "var:item0",
+      "generalEntity" : "var:item"
+    }, {
+      "@type" : "Invalidation",
+      "@id" : "var:inv0",
+      "entity" : "var:item0",
+      "activity" : "var:handingover"
+    } ]
+  } ]
+}

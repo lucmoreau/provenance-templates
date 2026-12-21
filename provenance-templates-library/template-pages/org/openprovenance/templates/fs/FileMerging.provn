@@ -1,0 +1,24 @@
+document
+prefix openprov <https://openprovenance.org/ns/openprov#>
+bundle vargen:b
+prefix fs <http://openprovenance.org/ns/fs#>
+prefix vargen <http://openprovenance.org/vargen#>
+prefix tmpl <http://openprovenance.org/ns/tmpl#>
+prefix openprov <https://openprovenance.org/ns/openprov#>
+prefix var <http://openprovenance.org/var#>
+
+entity(var:infile1)
+entity(var:infile2)
+entity(var:method)
+entity(var:outfile,[prov:type = 'fs:DataFile', fs:filename = 'var:filename', fs:path = 'var:path', var:oprops = 'var:ovalues'])
+activity(var:merging,-,-,[prov:type = 'fs:MergingData', tmpl:endTime = 'var:endTime', var:aprops = 'var:avalues', tmpl:startTime = 'var:startTime'])
+agent(var:engineer)
+used(var:merging,var:infile1,-)
+used(var:merging,var:infile2,-)
+wasGeneratedBy(var:outfile,var:merging,-)
+wasDerivedFrom(var:outfile, var:infile1, var:merging, -, -)
+wasDerivedFrom(var:outfile, var:infile2, var:merging, -, -)
+wasAssociatedWith(var:merging,var:engineer,var:method)
+wasAttributedTo(var:outfile, var:engineer,[openprov:activity = 'var:merging'])
+endBundle
+endDocument

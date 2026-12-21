@@ -1,0 +1,21 @@
+document
+prefix openprov <https://openprovenance.org/ns/openprov#>
+bundle vargen:b
+prefix fs <http://openprovenance.org/ns/fs#>
+prefix vargen <http://openprovenance.org/vargen#>
+prefix tmpl <http://openprovenance.org/ns/tmpl#>
+prefix openprov <https://openprovenance.org/ns/openprov#>
+prefix var <http://openprovenance.org/var#>
+
+entity(var:training_dataset)
+entity(var:method)
+entity(var:pipeline,[prov:type = 'fs:Pipeline', fs:createdAt = 'var:time', fs:filename = 'var:filename', fs:path = 'var:path', var:oprops = 'var:ovalues'])
+activity(var:training,-,-,[prov:type = 'fs:FittingData', tmpl:endTime = 'var:endTime', var:aprops = 'var:avalues', tmpl:startTime = 'var:startTime'])
+agent(var:engineer)
+used(var:training,var:training_dataset,-)
+wasGeneratedBy(var:pipeline,var:training,-)
+wasDerivedFrom(var:pipeline, var:training_dataset, var:training, -, -)
+wasAssociatedWith(var:training,var:engineer,var:method)
+wasAttributedTo(var:pipeline, var:engineer,[openprov:activity = 'var:training'])
+endBundle
+endDocument

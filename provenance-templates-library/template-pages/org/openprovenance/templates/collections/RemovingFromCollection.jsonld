@@ -1,0 +1,145 @@
+{
+  "@context" : [ {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "vargen" : "http://openprovenance.org/vargen#",
+    "openprov" : "https://openprovenance.org/ns/openprov#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "var" : "http://openprovenance.org/var#"
+  }, "https://openprovenance.org/prov-jsonld/context.jsonld" ],
+  "@graph" : [ {
+    "@type" : "Bundle",
+    "@context" : [ {
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "vargen" : "http://openprovenance.org/vargen#",
+      "openprov" : "https://openprovenance.org/ns/openprov#",
+      "prov" : "http://www.w3.org/ns/prov#",
+      "var" : "http://openprovenance.org/var#"
+    }, "https://openprovenance.org/prov-jsonld/context.jsonld" ],
+    "@id" : "vargen:b",
+    "@graph" : [ {
+      "@type" : "Entity",
+      "@id" : "var:item0"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:coll1",
+      "var:cprops1" : [ {
+        "@id" : "var:cvalues1"
+      } ],
+      "type" : [ "prov:Collection" ]
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:item1",
+      "var:iprops1" : [ {
+        "@id" : "var:ivalues1"
+      } ]
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:coll0"
+    }, {
+      "@type" : "Activity",
+      "@id" : "var:removing",
+      "var:aprops" : [ {
+        "@id" : "var:avalues"
+      } ],
+      "type" : [ "openprov:RemovingElementFromCollection" ]
+    }, {
+      "@type" : "Agent",
+      "@id" : "var:agent"
+    }, {
+      "@type" : "Usage",
+      "@id" : "var:usd2",
+      "activity" : "var:removing",
+      "entity" : "var:coll0",
+      "role" : [ "openprov:asCollection" ],
+      "var:uprops2" : [ {
+        "@id" : "var:uvalues2"
+      } ]
+    }, {
+      "@type" : "Usage",
+      "@id" : "var:usd1",
+      "activity" : "var:removing",
+      "entity" : "var:item0",
+      "var:uprops1" : [ {
+        "@id" : "var:uvalues1"
+      } ],
+      "role" : [ "openprov:asMember" ]
+    }, {
+      "@type" : "Generation",
+      "@id" : "var:gen2",
+      "entity" : "var:item1",
+      "activity" : "var:removing",
+      "var:gprops2" : [ {
+        "@id" : "var:gvalues2"
+      } ],
+      "role" : [ "openprov:asMember" ]
+    }, {
+      "@type" : "Generation",
+      "@id" : "var:gen",
+      "entity" : "var:coll1",
+      "activity" : "var:removing",
+      "var:gprops" : [ {
+        "@id" : "var:gvalues"
+      } ],
+      "role" : [ "openprov:asCollection" ]
+    }, {
+      "@type" : "Derivation",
+      "@id" : "var:der3",
+      "generatedEntity" : "var:item1",
+      "usedEntity" : "var:item0",
+      "activity" : "var:removing",
+      "generation" : "var:gen2",
+      "usage" : "var:usd1",
+      "type" : [ "openprov:RemovingElementFromCollection" ],
+      "var:dprops3" : [ {
+        "@id" : "var:dvalues3"
+      } ]
+    }, {
+      "@type" : "Derivation",
+      "@id" : "var:der1",
+      "generatedEntity" : "var:coll1",
+      "usedEntity" : "var:item0",
+      "activity" : "var:removing",
+      "generation" : "var:gen",
+      "usage" : "var:usd1",
+      "var:dprops1" : [ {
+        "@id" : "var:dvalues1"
+      } ],
+      "type" : [ "openprov:RemovingElement" ]
+    }, {
+      "@type" : "Derivation",
+      "@id" : "var:der2",
+      "generatedEntity" : "var:coll1",
+      "usedEntity" : "var:coll0",
+      "activity" : "var:removing",
+      "generation" : "var:gen",
+      "usage" : "var:usd2",
+      "var:dprops2" : [ {
+        "@id" : "var:dvalues2"
+      } ],
+      "type" : [ "openprov:RemovingElementFromCollection" ]
+    }, {
+      "@type" : "Association",
+      "@id" : "var:asc",
+      "activity" : "var:removing",
+      "agent" : "var:agent"
+    }, {
+      "@type" : "Attribution",
+      "@id" : "var:attr2",
+      "entity" : "var:item1",
+      "agent" : "var:agent"
+    }, {
+      "@type" : "Attribution",
+      "@id" : "var:attr1",
+      "entity" : "var:coll1",
+      "agent" : "var:agent"
+    }, {
+      "@type" : "Membership",
+      "@id" : "var:mem0",
+      "collection" : "var:coll0",
+      "entity" : [ "var:item0" ],
+      "var:mprops" : [ {
+        "@id" : "var:mvalues"
+      } ]
+    } ]
+  } ]
+}

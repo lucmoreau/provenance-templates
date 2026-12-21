@@ -1,0 +1,29 @@
+document
+prefix openprov <https://openprovenance.org/ns/openprov#>
+bundle vargen:b
+prefix fs <http://openprovenance.org/ns/fs#>
+prefix vargen <http://openprovenance.org/vargen#>
+prefix tmpl <http://openprovenance.org/ns/tmpl#>
+prefix openprov <https://openprovenance.org/ns/openprov#>
+prefix var <http://openprovenance.org/var#>
+
+entity(var:pipeline)
+entity(var:score)
+entity(var:approval_method)
+entity(var:approved_pipeline,[prov:type = 'fs:ApprovedPipeline', fs:createdAt = 'var:time', fs:path = 'var:path', fs:pipeline = 'var:filename', var:oprops1 = 'var:ovalues1'])
+entity(var:approval_record,[prov:type = 'fs:ApprovalRecord', fs:createdAt = 'var:time', fs:signature = 'var:signature', fs:pipeline = 'var:approved_pipeline', var:oprops2 = 'var:ovalues2'])
+activity(var:approving,-,-,[prov:type = 'fs:ApprovingPipeline', tmpl:endTime = 'var:endTime', var:aprops = 'var:avalues', tmpl:startTime = 'var:startTime'])
+agent(var:manager)
+used(var:approving,var:pipeline,-,[prov:role = 'fs:asFile'])
+used(var:approving,var:score,-,[prov:role = 'fs:asScore'])
+wasGeneratedBy(var:approved_pipeline,var:approving,-)
+wasGeneratedBy(var:approval_record,var:approving,-)
+wasDerivedFrom(var:der1;var:approved_pipeline, var:pipeline, var:approving, -, -)
+wasDerivedFrom(var:der2;var:approval_record, var:pipeline, var:approving, -, -)
+wasDerivedFrom(var:der3;var:approved_pipeline, var:score, var:approving, -, -)
+wasDerivedFrom(var:der4;var:approval_record, var:score, var:approving, -, -)
+wasAssociatedWith(var:approving,var:manager,var:approval_method)
+wasAttributedTo(var:approved_pipeline, var:manager,[openprov:activity = 'var:approving'])
+wasAttributedTo(var:approval_record, var:manager,[openprov:activity = 'var:approving'])
+endBundle
+endDocument

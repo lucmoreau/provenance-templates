@@ -1,0 +1,161 @@
+{
+  "@context" : [ {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "vargen" : "http://openprovenance.org/vargen#",
+    "openprov" : "https://openprovenance.org/ns/openprov#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "phys" : "http://openprovenance.org/ns/phys#",
+    "var" : "http://openprovenance.org/var#"
+  }, "https://openprovenance.org/ns/openprov.jsonld" ],
+  "@graph" : [ {
+    "@type" : "Bundle",
+    "@context" : [ {
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "vargen" : "http://openprovenance.org/vargen#",
+      "openprov" : "https://openprovenance.org/ns/openprov#",
+      "prov" : "http://www.w3.org/ns/prov#",
+      "phys" : "http://openprovenance.org/ns/phys#",
+      "var" : "http://openprovenance.org/var#"
+    }, "https://openprovenance.org/ns/openprov.jsonld" ],
+    "@id" : "vargen:b",
+    "@graph" : [ {
+      "@type" : "Entity",
+      "@id" : "var:item0"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:container1",
+      "var:cprops1" : [ {
+        "@id" : "var:cvalues1"
+      } ],
+      "type" : [ "prov:Collection", "var:containerType" ],
+      "phys:sealed" : [ {
+        "@id" : "var:sealed"
+      } ]
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:item1",
+      "var:iprops1" : [ {
+        "@id" : "var:ivalues1"
+      } ]
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:item"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:container"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:container0"
+    }, {
+      "@type" : "Activity",
+      "@id" : "var:adding",
+      "type" : [ "phys:AddingItemToContainer", "openprov:InsertingItemIntoCollection" ]
+    }, {
+      "@type" : "Agent",
+      "@id" : "var:packer"
+    }, {
+      "@type" : "Usage",
+      "@id" : "var:usd2",
+      "activity" : "var:adding",
+      "entity" : "var:container0",
+      "role" : [ "openprov:asCollection" ]
+    }, {
+      "@type" : "Usage",
+      "@id" : "var:usd1",
+      "activity" : "var:adding",
+      "entity" : "var:item0",
+      "role" : [ "openprov:asMember" ]
+    }, {
+      "@type" : "Generation",
+      "@id" : "var:gen1",
+      "entity" : "var:item1",
+      "activity" : "var:adding",
+      "role" : [ "openprov:asMember" ]
+    }, {
+      "@type" : "Generation",
+      "@id" : "var:gen0",
+      "entity" : "var:container1",
+      "activity" : "var:adding",
+      "role" : [ "openprov:asCollection" ]
+    }, {
+      "@type" : "Derivation",
+      "@id" : "var:der3",
+      "generatedEntity" : "var:item1",
+      "usedEntity" : "var:item0",
+      "activity" : "var:adding",
+      "generation" : "var:gen1",
+      "usage" : "var:usd1",
+      "type" : [ "openprov:InsertingInto_Item" ]
+    }, {
+      "@type" : "Derivation",
+      "@id" : "var:der1",
+      "generatedEntity" : "var:container1",
+      "usedEntity" : "var:item0",
+      "activity" : "var:adding",
+      "generation" : "var:gen0",
+      "usage" : "var:usd1",
+      "type" : [ "openprov:InsertingItemIntoCollection" ]
+    }, {
+      "@type" : "Derivation",
+      "@id" : "var:der2",
+      "generatedEntity" : "var:container1",
+      "usedEntity" : "var:container0",
+      "activity" : "var:adding",
+      "generation" : "var:gen0",
+      "usage" : "var:usd2",
+      "type" : [ "openprov:InsertingInto_Collection" ]
+    }, {
+      "@type" : "Association",
+      "@id" : "var:asc1",
+      "activity" : "var:adding",
+      "agent" : "var:packer"
+    }, {
+      "@type" : "Attribution",
+      "@id" : "var:attr2",
+      "entity" : "var:item1",
+      "agent" : "var:packer"
+    }, {
+      "@type" : "Attribution",
+      "@id" : "var:attr1",
+      "entity" : "var:container1",
+      "agent" : "var:packer",
+      "association" : [ "var:asc1" ],
+      "activity" : [ "var:adding" ],
+      "generation" : [ "var:gen0" ]
+    }, {
+      "@type" : "Specialization",
+      "@id" : "var:spec1",
+      "specificEntity" : "var:container1",
+      "generalEntity" : "var:container",
+      "previousEntity" : [ "var:container0" ],
+      "specialization" : [ "var:spec0" ],
+      "derivation" : [ "var:der2" ]
+    }, {
+      "@type" : "Specialization",
+      "@id" : "var:spec3",
+      "specificEntity" : "var:item1",
+      "generalEntity" : "var:item",
+      "previousEntity" : [ "var:item0" ],
+      "specialization" : [ "var:spec2" ],
+      "derivation" : [ "var:der3" ]
+    }, {
+      "@type" : "Specialization",
+      "@id" : "var:spec0",
+      "specificEntity" : "var:container0",
+      "generalEntity" : "var:container"
+    }, {
+      "@type" : "Specialization",
+      "@id" : "var:spec2",
+      "specificEntity" : "var:item0",
+      "generalEntity" : "var:item"
+    }, {
+      "@type" : "Membership",
+      "@id" : "var:mem",
+      "collection" : "var:container1",
+      "entity" : [ "var:item1" ],
+      "activity" : [ "var:adding" ],
+      "itemGeneration" : [ "var:gen1" ],
+      "collectionGeneration" : [ "var:gen0" ]
+    } ]
+  } ]
+}

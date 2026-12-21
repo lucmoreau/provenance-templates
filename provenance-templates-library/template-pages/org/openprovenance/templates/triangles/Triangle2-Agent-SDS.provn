@@ -1,0 +1,18 @@
+document
+prefix vargen <http://openprovenance.org/vargen#>
+prefix openprov <https://openprovenance.org/ns/openprov#>
+prefix provext <https://openprovenance.org/ns/provext#>
+prefix var <http://openprovenance.org/var#>
+bundle vargen:b
+prefix vargen <http://openprovenance.org/vargen#>
+prefix openprov <https://openprovenance.org/ns/openprov#>
+prefix var <http://openprovenance.org/var#>
+
+agent(var:ag0)
+agent(var:ag)
+agent(var:ag1,[var:agprops1 = 'var:agvalues1'])
+wasDerivedFrom(var:der;var:ag1, var:ag0,[var:dprops = 'var:dvalues'])
+provext:specializationOf(var:spec1;var:ag1,var:ag,[openprov:previousEntity = 'var:ag0', var:sprops1 = 'var:svalues1', openprov:derivation = 'var:der', openprov:specialization = 'var:spec0'])
+provext:specializationOf(var:spec0;var:ag0,var:ag)
+endBundle
+endDocument

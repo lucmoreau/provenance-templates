@@ -1,0 +1,82 @@
+{
+  "@context" : [ {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "vargen" : "http://openprovenance.org/vargen#",
+    "tmpl" : "http://openprovenance.org/ns/tmpl#",
+    "openprov" : "https://openprovenance.org/ns/openprov#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "var" : "http://openprovenance.org/var#"
+  }, "https://openprovenance.org/ns/openprov.jsonld" ],
+  "@graph" : [ {
+    "@type" : "Bundle",
+    "@context" : [ {
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "vargen" : "http://openprovenance.org/vargen#",
+      "tmpl" : "http://openprovenance.org/ns/tmpl#",
+      "openprov" : "https://openprovenance.org/ns/openprov#",
+      "prov" : "http://www.w3.org/ns/prov#",
+      "var" : "http://openprovenance.org/var#"
+    }, "https://openprovenance.org/ns/openprov.jsonld" ],
+    "@id" : "vargen:b",
+    "@graph" : [ {
+      "@type" : "Entity",
+      "@id" : "var:item",
+      "var:iprops" : [ {
+        "@id" : "var:ivalues"
+      } ]
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:collection",
+      "var:cprops" : [ {
+        "@id" : "var:cvalues"
+      } ]
+    }, {
+      "@type" : "Activity",
+      "@id" : "var:adding",
+      "tmpl:endTime" : [ {
+        "@id" : "var:endTime"
+      } ],
+      "var:aprops" : [ {
+        "@id" : "var:avalues"
+      } ],
+      "tmpl:startTime" : [ {
+        "@id" : "var:startTime"
+      } ]
+    }, {
+      "@type" : "Generation",
+      "@id" : "var:gen1",
+      "entity" : "var:collection",
+      "activity" : "var:adding",
+      "role" : [ "openprov:asCollection" ],
+      "var:gprops1" : [ {
+        "@id" : "var:gvalues1"
+      } ],
+      "tmpl:time" : [ {
+        "@id" : "var:gtime"
+      } ]
+    }, {
+      "@type" : "Generation",
+      "@id" : "var:gen0",
+      "entity" : "var:item",
+      "activity" : "var:adding",
+      "role" : [ "openprov:asMember" ],
+      "tmpl:time" : [ {
+        "@id" : "var:gtime"
+      } ],
+      "var:gprops0" : [ {
+        "@id" : "var:gvalues0"
+      } ]
+    }, {
+      "@type" : "Membership",
+      "@id" : "var:mem",
+      "collection" : "var:collection",
+      "entity" : [ "var:item" ],
+      "var:mprops" : [ {
+        "@id" : "var:mvalues"
+      } ],
+      "activity" : [ "var:adding" ],
+      "itemGeneration" : [ "var:gen0" ],
+      "collectionGeneration" : [ "var:gen1" ]
+    } ]
+  } ]
+}

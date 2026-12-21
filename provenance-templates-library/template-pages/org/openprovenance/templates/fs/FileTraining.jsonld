@@ -1,0 +1,78 @@
+{
+  "@context" : [ { }, "https://openprovenance.org/ns/openprov.jsonld" ],
+  "@graph" : [ {
+    "@type" : "Bundle",
+    "@context" : [ {
+      "vargen" : "http://openprovenance.org/vargen#",
+      "tmpl" : "http://openprovenance.org/ns/tmpl#",
+      "var" : "http://openprovenance.org/var#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "openprov" : "https://openprovenance.org/ns/openprov#",
+      "fs" : "http://openprovenance.org/ns/fs#",
+      "prov" : "http://www.w3.org/ns/prov#"
+    }, "https://openprovenance.org/ns/openprov.jsonld" ],
+    "@id" : "vargen:b",
+    "@graph" : [ {
+      "@type" : "Entity",
+      "@id" : "var:training_dataset"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:method"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:pipeline",
+      "fs:path" : [ {
+        "@id" : "var:path"
+      } ],
+      "var:oprops" : [ {
+        "@id" : "var:ovalues"
+      } ],
+      "fs:createdAt" : [ {
+        "@id" : "var:time"
+      } ],
+      "type" : [ "fs:Pipeline" ],
+      "fs:filename" : [ {
+        "@id" : "var:filename"
+      } ]
+    }, {
+      "@type" : "Activity",
+      "@id" : "var:training",
+      "tmpl:endTime" : [ {
+        "@id" : "var:endTime"
+      } ],
+      "var:aprops" : [ {
+        "@id" : "var:avalues"
+      } ],
+      "type" : [ "fs:FittingData" ],
+      "tmpl:startTime" : [ {
+        "@id" : "var:startTime"
+      } ]
+    }, {
+      "@type" : "Agent",
+      "@id" : "var:engineer"
+    }, {
+      "@type" : "Usage",
+      "activity" : "var:training",
+      "entity" : "var:training_dataset"
+    }, {
+      "@type" : "Generation",
+      "entity" : "var:pipeline",
+      "activity" : "var:training"
+    }, {
+      "@type" : "Derivation",
+      "generatedEntity" : "var:pipeline",
+      "usedEntity" : "var:training_dataset",
+      "activity" : "var:training"
+    }, {
+      "@type" : "Association",
+      "activity" : "var:training",
+      "agent" : "var:engineer",
+      "plan" : "var:method"
+    }, {
+      "@type" : "Attribution",
+      "entity" : "var:pipeline",
+      "agent" : "var:engineer",
+      "activity" : [ "var:training" ]
+    } ]
+  } ]
+}

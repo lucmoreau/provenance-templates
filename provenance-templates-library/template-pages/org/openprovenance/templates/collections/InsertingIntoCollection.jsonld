@@ -1,0 +1,145 @@
+{
+  "@context" : [ {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "vargen" : "http://openprovenance.org/vargen#",
+    "openprov" : "https://openprovenance.org/ns/openprov#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "var" : "http://openprovenance.org/var#"
+  }, "https://openprovenance.org/ns/openprov.jsonld" ],
+  "@graph" : [ {
+    "@type" : "Bundle",
+    "@context" : [ {
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "vargen" : "http://openprovenance.org/vargen#",
+      "openprov" : "https://openprovenance.org/ns/openprov#",
+      "prov" : "http://www.w3.org/ns/prov#",
+      "var" : "http://openprovenance.org/var#"
+    }, "https://openprovenance.org/ns/openprov.jsonld" ],
+    "@id" : "vargen:b",
+    "@graph" : [ {
+      "@type" : "Entity",
+      "@id" : "var:item0"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:coll1",
+      "var:cprops1" : [ {
+        "@id" : "var:cvalues1"
+      } ],
+      "type" : [ "prov:Collection" ]
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:item1",
+      "var:iprops1" : [ {
+        "@id" : "var:ivalues1"
+      } ]
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:coll0"
+    }, {
+      "@type" : "Activity",
+      "@id" : "var:inserting",
+      "var:aprops" : [ {
+        "@id" : "var:avalues"
+      } ],
+      "type" : [ "openprov:InsertingItemIntoCollection" ]
+    }, {
+      "@type" : "Agent",
+      "@id" : "var:agent"
+    }, {
+      "@type" : "Usage",
+      "@id" : "var:usd2",
+      "activity" : "var:inserting",
+      "entity" : "var:coll0",
+      "role" : [ "openprov:asCollection" ],
+      "var:uprops2" : [ {
+        "@id" : "var:uvalues2"
+      } ]
+    }, {
+      "@type" : "Usage",
+      "@id" : "var:usd1",
+      "activity" : "var:inserting",
+      "entity" : "var:item0",
+      "var:uprops1" : [ {
+        "@id" : "var:uvalues1"
+      } ],
+      "role" : [ "openprov:asMember" ]
+    }, {
+      "@type" : "Generation",
+      "@id" : "var:gen1",
+      "entity" : "var:item1",
+      "activity" : "var:inserting",
+      "role" : [ "openprov:asMember" ],
+      "var:gprops1" : [ {
+        "@id" : "var:gvalues1"
+      } ]
+    }, {
+      "@type" : "Generation",
+      "@id" : "var:gen0",
+      "entity" : "var:coll1",
+      "activity" : "var:inserting",
+      "role" : [ "openprov:asCollection" ],
+      "var:gprops0" : [ {
+        "@id" : "var:gvalues0"
+      } ]
+    }, {
+      "@type" : "Derivation",
+      "@id" : "var:der3",
+      "generatedEntity" : "var:item1",
+      "usedEntity" : "var:item0",
+      "activity" : "var:inserting",
+      "generation" : "var:gen1",
+      "usage" : "var:usd1",
+      "type" : [ "openprov:InsertingInto_Item" ],
+      "var:dprops3" : [ {
+        "@id" : "var:dvalues3"
+      } ]
+    }, {
+      "@type" : "Derivation",
+      "@id" : "var:der1",
+      "generatedEntity" : "var:coll1",
+      "usedEntity" : "var:item0",
+      "activity" : "var:inserting",
+      "generation" : "var:gen0",
+      "usage" : "var:usd1",
+      "var:dprops1" : [ {
+        "@id" : "var:dvalues1"
+      } ],
+      "type" : [ "openprov:InsertingItemIntoCollection" ]
+    }, {
+      "@type" : "Derivation",
+      "@id" : "var:der2",
+      "generatedEntity" : "var:coll1",
+      "usedEntity" : "var:coll0",
+      "activity" : "var:inserting",
+      "generation" : "var:gen0",
+      "usage" : "var:usd2",
+      "var:dprops2" : [ {
+        "@id" : "var:dvalues2"
+      } ],
+      "type" : [ "openprov:InsertingInto_Collection" ]
+    }, {
+      "@type" : "Association",
+      "@id" : "var:asc",
+      "activity" : "var:inserting",
+      "agent" : "var:agent"
+    }, {
+      "@type" : "Attribution",
+      "@id" : "var:attr2",
+      "entity" : "var:item1",
+      "agent" : "var:agent"
+    }, {
+      "@type" : "Attribution",
+      "@id" : "var:attr1",
+      "entity" : "var:coll1",
+      "agent" : "var:agent"
+    }, {
+      "@type" : "Membership",
+      "@id" : "var:mem",
+      "collection" : "var:coll1",
+      "entity" : [ "var:item1" ],
+      "activity" : [ "var:inserting" ],
+      "itemGeneration" : [ "var:gen1" ],
+      "collectionGeneration" : [ "var:gen0" ]
+    } ]
+  } ]
+}

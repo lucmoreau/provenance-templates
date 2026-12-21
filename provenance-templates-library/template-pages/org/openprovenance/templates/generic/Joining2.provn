@@ -1,0 +1,23 @@
+document
+prefix openprov <https://openprovenance.org/ns/openprov#>
+bundle vargen:b
+prefix vargen <http://openprovenance.org/vargen#>
+prefix tmpl <http://openprovenance.org/ns/tmpl#>
+prefix openprov <https://openprovenance.org/ns/openprov#>
+prefix var <http://openprovenance.org/var#>
+
+entity(var:input1)
+entity(var:input2)
+entity(var:plan)
+entity(var:output,[prov:type = 'var:otype', var:oprops = 'var:ovalues'])
+activity(var:transforming,-,-,[prov:type = 'var:atype', tmpl:endTime = 'var:end', var:aprops = 'var:avalues', tmpl:startTime = 'var:start'])
+agent(var:agent)
+used(var:usd1;var:transforming,var:input1,-,[var:uprops1 = 'var:uvalues1'])
+used(var:usd2;var:transforming,var:input2,-,[var:uprops2 = 'var:uvalues2'])
+wasGeneratedBy(var:gen;var:output,var:transforming,-,[var:gprops = 'var:gvalues'])
+wasDerivedFrom(var:der1;var:output, var:input1, var:transforming, var:gen, var:usd1,[var:dprops1 = 'var:dvalues1'])
+wasDerivedFrom(var:der2;var:output, var:input2, var:transforming, var:gen, var:usd2,[var:dprops2 = 'var:dvalues2'])
+wasAssociatedWith(var:asc;var:transforming,var:agent,var:plan,[var:ascprops = 'var:ascvalues'])
+wasAttributedTo(var:attr;var:output, var:agent,[openprov:association = 'var:asc', openprov:activity = 'var:transforming', var:attrprops = 'var:attrvalues', openprov:generation = 'var:gen'])
+endBundle
+endDocument

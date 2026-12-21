@@ -1,0 +1,17 @@
+document
+prefix vargen <http://openprovenance.org/vargen#>
+prefix tmpl <http://openprovenance.org/ns/tmpl#>
+prefix var <http://openprovenance.org/var#>
+bundle vargen:b
+prefix vargen <http://openprovenance.org/vargen#>
+prefix tmpl <http://openprovenance.org/ns/tmpl#>
+prefix var <http://openprovenance.org/var#>
+
+activity(var:activity,-,-,[var:aprops = 'var:avalues'])
+agent(var:ag0)
+agent(var:ag1,[var:agprops1 = 'var:agvalues1'])
+used(var:usd;var:activity,var:ag0,-,[var:uprops = 'var:uvalues', tmpl:time = 'var:utime'])
+wasGeneratedBy(var:gen;var:ag1,var:activity,-,[var:gprops = 'var:gvalues', tmpl:time = 'var:gtime'])
+wasDerivedFrom(var:der;var:ag1, var:ag0, var:activity, var:gen, var:usd,[var:dprops = 'var:dvalues'])
+endBundle
+endDocument

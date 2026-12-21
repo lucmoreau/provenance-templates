@@ -1,0 +1,131 @@
+{
+  "@context" : [ { }, "https://openprovenance.org/ns/openprov.jsonld" ],
+  "@graph" : [ {
+    "@type" : "Bundle",
+    "@context" : [ {
+      "vargen" : "http://openprovenance.org/vargen#",
+      "tmpl" : "http://openprovenance.org/ns/tmpl#",
+      "var" : "http://openprovenance.org/var#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "openprov" : "https://openprovenance.org/ns/openprov#",
+      "fs" : "http://openprovenance.org/ns/fs#",
+      "prov" : "http://www.w3.org/ns/prov#"
+    }, "https://openprovenance.org/ns/openprov.jsonld" ],
+    "@id" : "vargen:b",
+    "@graph" : [ {
+      "@type" : "Entity",
+      "@id" : "var:pipeline"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:score"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:approval_method"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:approved_pipeline",
+      "fs:path" : [ {
+        "@id" : "var:path"
+      } ],
+      "var:oprops1" : [ {
+        "@id" : "var:ovalues1"
+      } ],
+      "fs:createdAt" : [ {
+        "@id" : "var:time"
+      } ],
+      "fs:pipeline" : [ {
+        "@id" : "var:filename"
+      } ],
+      "type" : [ "fs:ApprovedPipeline" ]
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:approval_record",
+      "fs:createdAt" : [ {
+        "@id" : "var:time"
+      } ],
+      "var:oprops2" : [ {
+        "@id" : "var:ovalues2"
+      } ],
+      "fs:pipeline" : [ {
+        "@id" : "var:approved_pipeline"
+      } ],
+      "fs:signature" : [ {
+        "@id" : "var:signature"
+      } ],
+      "type" : [ "fs:ApprovalRecord" ]
+    }, {
+      "@type" : "Activity",
+      "@id" : "var:approving",
+      "tmpl:endTime" : [ {
+        "@id" : "var:endTime"
+      } ],
+      "var:aprops" : [ {
+        "@id" : "var:avalues"
+      } ],
+      "type" : [ "fs:ApprovingPipeline" ],
+      "tmpl:startTime" : [ {
+        "@id" : "var:startTime"
+      } ]
+    }, {
+      "@type" : "Agent",
+      "@id" : "var:manager"
+    }, {
+      "@type" : "Usage",
+      "activity" : "var:approving",
+      "entity" : "var:pipeline",
+      "role" : [ "fs:asFile" ]
+    }, {
+      "@type" : "Usage",
+      "activity" : "var:approving",
+      "entity" : "var:score",
+      "role" : [ "fs:asScore" ]
+    }, {
+      "@type" : "Generation",
+      "entity" : "var:approved_pipeline",
+      "activity" : "var:approving"
+    }, {
+      "@type" : "Generation",
+      "entity" : "var:approval_record",
+      "activity" : "var:approving"
+    }, {
+      "@type" : "Derivation",
+      "@id" : "var:der1",
+      "generatedEntity" : "var:approved_pipeline",
+      "usedEntity" : "var:pipeline",
+      "activity" : "var:approving"
+    }, {
+      "@type" : "Derivation",
+      "@id" : "var:der2",
+      "generatedEntity" : "var:approval_record",
+      "usedEntity" : "var:pipeline",
+      "activity" : "var:approving"
+    }, {
+      "@type" : "Derivation",
+      "@id" : "var:der3",
+      "generatedEntity" : "var:approved_pipeline",
+      "usedEntity" : "var:score",
+      "activity" : "var:approving"
+    }, {
+      "@type" : "Derivation",
+      "@id" : "var:der4",
+      "generatedEntity" : "var:approval_record",
+      "usedEntity" : "var:score",
+      "activity" : "var:approving"
+    }, {
+      "@type" : "Association",
+      "activity" : "var:approving",
+      "agent" : "var:manager",
+      "plan" : "var:approval_method"
+    }, {
+      "@type" : "Attribution",
+      "entity" : "var:approved_pipeline",
+      "agent" : "var:manager",
+      "activity" : [ "var:approving" ]
+    }, {
+      "@type" : "Attribution",
+      "entity" : "var:approval_record",
+      "agent" : "var:manager",
+      "activity" : [ "var:approving" ]
+    } ]
+  } ]
+}

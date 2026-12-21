@@ -1,0 +1,57 @@
+{
+  "@context" : [ {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "vargen" : "http://openprovenance.org/vargen#",
+    "openprov" : "https://openprovenance.org/ns/openprov#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "var" : "http://openprovenance.org/var#"
+  }, "https://openprovenance.org/ns/openprov.jsonld" ],
+  "@graph" : [ {
+    "@type" : "Bundle",
+    "@context" : [ {
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "vargen" : "http://openprovenance.org/vargen#",
+      "openprov" : "https://openprovenance.org/ns/openprov#",
+      "prov" : "http://www.w3.org/ns/prov#",
+      "var" : "http://openprovenance.org/var#"
+    }, "https://openprovenance.org/ns/openprov.jsonld" ],
+    "@id" : "vargen:b",
+    "@graph" : [ {
+      "@type" : "Entity",
+      "@id" : "var:e"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:e0"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:e1",
+      "var:eprops1" : [ {
+        "@id" : "var:evalues1"
+      } ]
+    }, {
+      "@type" : "Derivation",
+      "@id" : "var:der",
+      "generatedEntity" : "var:e1",
+      "usedEntity" : "var:e0",
+      "var:dprops" : [ {
+        "@id" : "var:dvalues"
+      } ]
+    }, {
+      "@type" : "Specialization",
+      "@id" : "var:spec1",
+      "specificEntity" : "var:e1",
+      "generalEntity" : "var:e",
+      "previousEntity" : [ "var:e0" ],
+      "specialization" : [ "var:spec0" ],
+      "var:sprops1" : [ {
+        "@id" : "var:svalues1"
+      } ],
+      "derivation" : [ "var:der" ]
+    }, {
+      "@type" : "Specialization",
+      "@id" : "var:spec0",
+      "specificEntity" : "var:e0",
+      "generalEntity" : "var:e"
+    } ]
+  } ]
+}

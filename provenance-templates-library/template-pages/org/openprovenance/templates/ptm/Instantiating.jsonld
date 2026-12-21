@@ -1,0 +1,93 @@
+{
+  "@context" : [ { }, "https://openprovenance.org/ns/openprov.jsonld" ],
+  "@graph" : [ {
+    "@type" : "Bundle",
+    "@context" : [ {
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "ptm" : "http://openprovenance.org/ns/ptm#",
+      "vargen" : "http://openprovenance.org/vargen#",
+      "openprov" : "https://openprovenance.org/ns/openprov#",
+      "prov" : "http://www.w3.org/ns/prov#",
+      "var" : "http://openprovenance.org/var#"
+    }, "https://openprovenance.org/ns/openprov.jsonld" ],
+    "@id" : "vargen:b",
+    "@graph" : [ {
+      "@type" : "Entity",
+      "@id" : "var:template"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:bindings"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:document",
+      "ptm:createdAt" : [ {
+        "@id" : "var:time"
+      } ],
+      "type" : [ "ptm:ProvDocument" ]
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:provenance",
+      "ptm:createdAt" : [ {
+        "@id" : "var:time"
+      } ],
+      "type" : [ "ptm:CompactBindings" ]
+    }, {
+      "@type" : "Activity",
+      "@id" : "vargen:instantiating",
+      "type" : [ "ptm:InstantiatingTemplate" ]
+    }, {
+      "@type" : "Agent",
+      "@id" : "var:agent"
+    }, {
+      "@type" : "Usage",
+      "activity" : "vargen:instantiating",
+      "entity" : "var:template"
+    }, {
+      "@type" : "Usage",
+      "activity" : "vargen:instantiating",
+      "entity" : "var:bindings"
+    }, {
+      "@type" : "Generation",
+      "entity" : "var:document",
+      "activity" : "vargen:instantiating"
+    }, {
+      "@type" : "Generation",
+      "entity" : "var:provenance",
+      "activity" : "vargen:instantiating"
+    }, {
+      "@type" : "Derivation",
+      "generatedEntity" : "var:document",
+      "usedEntity" : "var:template",
+      "activity" : "vargen:instantiating"
+    }, {
+      "@type" : "Derivation",
+      "generatedEntity" : "var:provenance",
+      "usedEntity" : "var:template",
+      "activity" : "vargen:instantiating"
+    }, {
+      "@type" : "Derivation",
+      "generatedEntity" : "var:document",
+      "usedEntity" : "var:bindings",
+      "activity" : "vargen:instantiating"
+    }, {
+      "@type" : "Derivation",
+      "generatedEntity" : "var:provenance",
+      "usedEntity" : "var:bindings",
+      "activity" : "vargen:instantiating"
+    }, {
+      "@type" : "Association",
+      "activity" : "vargen:instantiating",
+      "agent" : "var:agent"
+    }, {
+      "@type" : "Attribution",
+      "entity" : "var:document",
+      "agent" : "var:agent",
+      "activity" : [ "vargen:instantiating" ]
+    }, {
+      "@type" : "Attribution",
+      "entity" : "var:provenance",
+      "agent" : "var:agent",
+      "activity" : [ "vargen:instantiating" ]
+    } ]
+  } ]
+}

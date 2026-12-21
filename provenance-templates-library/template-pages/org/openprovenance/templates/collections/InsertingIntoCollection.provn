@@ -1,0 +1,29 @@
+document
+prefix vargen <http://openprovenance.org/vargen#>
+prefix openprov <https://openprovenance.org/ns/openprov#>
+prefix provext <https://openprovenance.org/ns/provext#>
+prefix var <http://openprovenance.org/var#>
+bundle vargen:b
+prefix vargen <http://openprovenance.org/vargen#>
+prefix openprov <https://openprovenance.org/ns/openprov#>
+prefix var <http://openprovenance.org/var#>
+
+entity(var:item0)
+entity(var:coll1,[prov:type = 'prov:Collection', var:cprops1 = 'var:cvalues1'])
+entity(var:item1,[var:iprops1 = 'var:ivalues1'])
+entity(var:coll0)
+activity(var:inserting,-,-,[prov:type = 'openprov:InsertingItemIntoCollection', var:aprops = 'var:avalues'])
+agent(var:agent)
+used(var:usd2;var:inserting,var:coll0,-,[prov:role = 'openprov:asCollection', var:uprops2 = 'var:uvalues2'])
+used(var:usd1;var:inserting,var:item0,-,[prov:role = 'openprov:asMember', var:uprops1 = 'var:uvalues1'])
+wasGeneratedBy(var:gen1;var:item1,var:inserting,-,[prov:role = 'openprov:asMember', var:gprops1 = 'var:gvalues1'])
+wasGeneratedBy(var:gen0;var:coll1,var:inserting,-,[prov:role = 'openprov:asCollection', var:gprops0 = 'var:gvalues0'])
+wasDerivedFrom(var:der3;var:item1, var:item0, var:inserting, var:gen1, var:usd1,[prov:type = 'openprov:InsertingInto_Item', var:dprops3 = 'var:dvalues3'])
+wasDerivedFrom(var:der1;var:coll1, var:item0, var:inserting, var:gen0, var:usd1,[prov:type = 'openprov:InsertingItemIntoCollection', var:dprops1 = 'var:dvalues1'])
+wasDerivedFrom(var:der2;var:coll1, var:coll0, var:inserting, var:gen0, var:usd2,[prov:type = 'openprov:InsertingInto_Collection', var:dprops2 = 'var:dvalues2'])
+wasAssociatedWith(var:asc;var:inserting,var:agent,-)
+wasAttributedTo(var:attr2;var:item1, var:agent)
+wasAttributedTo(var:attr1;var:coll1, var:agent)
+provext:hadMember(var:mem;var:coll1,var:item1,[openprov:activity = 'var:inserting', openprov:itemGeneration = 'var:gen1', openprov:collectionGeneration = 'var:gen0'])
+endBundle
+endDocument

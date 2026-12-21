@@ -1,0 +1,102 @@
+{
+  "@context" : [ {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "vargen" : "http://openprovenance.org/vargen#",
+    "openprov" : "https://openprovenance.org/ns/openprov#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "phys" : "http://openprovenance.org/ns/phys#",
+    "var" : "http://openprovenance.org/var#"
+  }, "https://openprovenance.org/ns/openprov.jsonld" ],
+  "@graph" : [ {
+    "@type" : "Bundle",
+    "@context" : [ {
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "vargen" : "http://openprovenance.org/vargen#",
+      "openprov" : "https://openprovenance.org/ns/openprov#",
+      "prov" : "http://www.w3.org/ns/prov#",
+      "phys" : "http://openprovenance.org/ns/phys#",
+      "var" : "http://openprovenance.org/var#"
+    }, "https://openprovenance.org/ns/openprov.jsonld" ],
+    "@id" : "vargen:b",
+    "@graph" : [ {
+      "@type" : "Entity",
+      "@id" : "var:item0"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:item1",
+      "location" : [ "var:ilocation1" ],
+      "var:iprops1" : [ {
+        "@id" : "var:ivalues1"
+      } ]
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:schedule"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:item"
+    }, {
+      "@type" : "Activity",
+      "@id" : "var:transporting",
+      "var:aprops" : [ {
+        "@id" : "var:avalues"
+      } ],
+      "type" : [ "phys:Transporting" ]
+    }, {
+      "@type" : "Agent",
+      "@id" : "var:transporter"
+    }, {
+      "@type" : "Usage",
+      "@id" : "var:usd1",
+      "activity" : "var:transporting",
+      "entity" : "var:item0",
+      "var:uprops1" : [ {
+        "@id" : "var:uvalues1"
+      } ],
+      "role" : [ "var:role" ]
+    }, {
+      "@type" : "Generation",
+      "@id" : "var:gen1",
+      "entity" : "var:item1",
+      "activity" : "var:transporting",
+      "role" : [ "var:role" ],
+      "var:gprops1" : [ {
+        "@id" : "var:gvalues1"
+      } ]
+    }, {
+      "@type" : "Derivation",
+      "@id" : "var:der1",
+      "generatedEntity" : "var:item1",
+      "usedEntity" : "var:item0",
+      "activity" : "var:transporting",
+      "generation" : "var:gen1",
+      "usage" : "var:usd1",
+      "type" : [ "phys:Transporting" ],
+      "var:dprops" : [ {
+        "@id" : "var:dvalues"
+      } ]
+    }, {
+      "@type" : "Association",
+      "@id" : "var:asc1",
+      "activity" : "var:transporting",
+      "agent" : "var:transporter",
+      "plan" : "var:schedule"
+    }, {
+      "@type" : "Attribution",
+      "entity" : "var:item1",
+      "agent" : "var:transporter",
+      "association" : [ "var:asc1" ],
+      "activity" : [ "var:transporting" ],
+      "generation" : [ "var:gen1" ]
+    }, {
+      "@type" : "Specialization",
+      "specificEntity" : "var:item1",
+      "generalEntity" : "var:item",
+      "previousEntity" : [ "var:item0" ],
+      "derivation" : [ "var:der1" ]
+    }, {
+      "@type" : "Specialization",
+      "specificEntity" : "var:item0",
+      "generalEntity" : "var:item"
+    } ]
+  } ]
+}

@@ -1,0 +1,87 @@
+{
+  "@context" : [ { }, "https://openprovenance.org/ns/openprov.jsonld" ],
+  "@graph" : [ {
+    "@type" : "Bundle",
+    "@context" : [ {
+      "vargen" : "http://openprovenance.org/vargen#",
+      "tmpl" : "http://openprovenance.org/ns/tmpl#",
+      "var" : "http://openprovenance.org/var#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "openprov" : "https://openprovenance.org/ns/openprov#",
+      "fs" : "http://openprovenance.org/ns/fs#",
+      "prov" : "http://www.w3.org/ns/prov#"
+    }, "https://openprovenance.org/ns/openprov.jsonld" ],
+    "@id" : "vargen:b",
+    "@graph" : [ {
+      "@type" : "Entity",
+      "@id" : "var:testing_dataset"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:pipeline"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:method"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:score",
+      "value" : [ {
+        "@id" : "var:score_value"
+      } ],
+      "var:oprops" : [ {
+        "@id" : "var:ovalues"
+      } ],
+      "fs:createdAt" : [ {
+        "@id" : "var:time"
+      } ],
+      "type" : [ "fs:AccuracyScore" ]
+    }, {
+      "@type" : "Activity",
+      "@id" : "var:validating",
+      "tmpl:endTime" : [ {
+        "@id" : "var:endTime"
+      } ],
+      "var:aprops" : [ {
+        "@id" : "var:avalues"
+      } ],
+      "type" : [ "fs:AssessingPerformance" ],
+      "tmpl:startTime" : [ {
+        "@id" : "var:startTime"
+      } ]
+    }, {
+      "@type" : "Agent",
+      "@id" : "var:engineer"
+    }, {
+      "@type" : "Usage",
+      "activity" : "var:validating",
+      "entity" : "var:testing_dataset"
+    }, {
+      "@type" : "Usage",
+      "activity" : "var:validating",
+      "entity" : "var:pipeline"
+    }, {
+      "@type" : "Generation",
+      "entity" : "var:score",
+      "activity" : "var:validating"
+    }, {
+      "@type" : "Derivation",
+      "generatedEntity" : "var:score",
+      "usedEntity" : "var:testing_dataset",
+      "activity" : "var:validating"
+    }, {
+      "@type" : "Derivation",
+      "generatedEntity" : "var:score",
+      "usedEntity" : "var:pipeline",
+      "activity" : "var:validating"
+    }, {
+      "@type" : "Association",
+      "activity" : "var:validating",
+      "agent" : "var:engineer",
+      "plan" : "var:method"
+    }, {
+      "@type" : "Attribution",
+      "entity" : "var:score",
+      "agent" : "var:engineer",
+      "activity" : [ "var:validating" ]
+    } ]
+  } ]
+}

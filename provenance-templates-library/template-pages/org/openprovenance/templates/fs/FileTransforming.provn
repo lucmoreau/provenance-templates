@@ -1,0 +1,21 @@
+document
+prefix openprov <https://openprovenance.org/ns/openprov#>
+bundle vargen:b
+prefix fs <http://openprovenance.org/ns/fs#>
+prefix vargen <http://openprovenance.org/vargen#>
+prefix tmpl <http://openprovenance.org/ns/tmpl#>
+prefix openprov <https://openprovenance.org/ns/openprov#>
+prefix var <http://openprovenance.org/var#>
+
+entity(var:file)
+entity(var:method)
+entity(var:transformed_file,[prov:type = 'fs:DataFile', fs:createdAt = 'var:time', fs:filename = 'var:filename', fs:path = 'var:path', var:oprops = 'var:ovalues'])
+activity(var:transforming,-,-,[prov:type = 'fs:TransformingData', tmpl:endTime = 'var:endTime', var:aprops = 'var:avalues', tmpl:startTime = 'var:startTime'])
+agent(var:engineer)
+used(var:transforming,var:file,-)
+wasGeneratedBy(var:gen;var:transformed_file,var:transforming,-)
+wasDerivedFrom(var:transformed_file, var:file, var:transforming, var:gen, -)
+wasAssociatedWith(var:asc;var:transforming,var:engineer,var:method)
+wasAttributedTo(var:attr;var:transformed_file, var:engineer,[openprov:association = 'var:asc', openprov:activity = 'var:transforming', openprov:generation = 'var:gen'])
+endBundle
+endDocument

@@ -1,0 +1,147 @@
+{
+  "@context" : [ {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "vargen" : "http://openprovenance.org/vargen#",
+    "openprov" : "https://openprovenance.org/ns/openprov#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "phys" : "http://openprovenance.org/ns/phys#",
+    "var" : "http://openprovenance.org/var#"
+  }, "https://openprovenance.org/ns/openprov.jsonld" ],
+  "@graph" : [ {
+    "@type" : "Bundle",
+    "@context" : [ {
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "vargen" : "http://openprovenance.org/vargen#",
+      "openprov" : "https://openprovenance.org/ns/openprov#",
+      "prov" : "http://www.w3.org/ns/prov#",
+      "phys" : "http://openprovenance.org/ns/phys#",
+      "var" : "http://openprovenance.org/var#"
+    }, "https://openprovenance.org/ns/openprov.jsonld" ],
+    "@id" : "vargen:b",
+    "@graph" : [ {
+      "@type" : "Entity",
+      "@id" : "var:item0"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:container1",
+      "type" : [ "prov:Collection" ]
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:item1"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:item"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:container"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:container0"
+    }, {
+      "@type" : "Activity",
+      "@id" : "var:removing",
+      "type" : [ "openprov:RemovingElementFromCollection", "phys:RemovingItemFromContainer" ]
+    }, {
+      "@type" : "Agent",
+      "@id" : "var:unpacker"
+    }, {
+      "@type" : "Usage",
+      "@id" : "var:usd2",
+      "activity" : "var:removing",
+      "entity" : "var:container0",
+      "role" : [ "openprov:asCollection" ]
+    }, {
+      "@type" : "Usage",
+      "@id" : "var:usd1",
+      "activity" : "var:removing",
+      "entity" : "var:item0",
+      "role" : [ "openprov:asMember" ]
+    }, {
+      "@type" : "Generation",
+      "@id" : "var:gen2",
+      "entity" : "var:item1",
+      "activity" : "var:removing",
+      "role" : [ "openprov:asMember" ]
+    }, {
+      "@type" : "Generation",
+      "@id" : "var:gen",
+      "entity" : "var:container1",
+      "activity" : "var:removing",
+      "role" : [ "openprov:asCollection" ]
+    }, {
+      "@type" : "Derivation",
+      "@id" : "var:der3",
+      "generatedEntity" : "var:item1",
+      "usedEntity" : "var:item0",
+      "activity" : "var:removing",
+      "generation" : "var:gen2",
+      "usage" : "var:usd1",
+      "type" : [ "openprov:RemovingElementFromCollection" ]
+    }, {
+      "@type" : "Derivation",
+      "@id" : "var:der1",
+      "generatedEntity" : "var:container1",
+      "usedEntity" : "var:item0",
+      "activity" : "var:removing",
+      "generation" : "var:gen",
+      "usage" : "var:usd1",
+      "type" : [ "openprov:RemovingElement" ]
+    }, {
+      "@type" : "Derivation",
+      "@id" : "var:der2",
+      "generatedEntity" : "var:container1",
+      "usedEntity" : "var:container0",
+      "activity" : "var:removing",
+      "generation" : "var:gen",
+      "usage" : "var:usd2",
+      "type" : [ "openprov:RemovingElementFromCollection" ]
+    }, {
+      "@type" : "Association",
+      "@id" : "var:asc",
+      "activity" : "var:removing",
+      "agent" : "var:unpacker"
+    }, {
+      "@type" : "Attribution",
+      "@id" : "var:attr2",
+      "entity" : "var:item1",
+      "agent" : "var:unpacker",
+      "association" : [ "var:asc" ],
+      "activity" : [ "var:removing" ],
+      "generation" : [ "var:gen2" ]
+    }, {
+      "@type" : "Attribution",
+      "@id" : "var:attr1",
+      "entity" : "var:container1",
+      "agent" : "var:unpacker",
+      "association" : [ "var:asc" ],
+      "activity" : [ "var:removing" ],
+      "generation" : [ "var:gen" ]
+    }, {
+      "@type" : "Specialization",
+      "@id" : "var:spec1",
+      "specificEntity" : "var:container1",
+      "generalEntity" : "var:container",
+      "previousEntity" : [ "var:container0" ],
+      "specialization" : [ "var:spec0" ],
+      "derivation" : [ "var:der2" ]
+    }, {
+      "@type" : "Specialization",
+      "@id" : "var:spec3",
+      "specificEntity" : "var:item1",
+      "generalEntity" : "var:item",
+      "previousEntity" : [ "var:item0" ],
+      "specialization" : [ "var:spec2" ],
+      "derivation" : [ "var:der3" ]
+    }, {
+      "@type" : "Specialization",
+      "@id" : "var:spec0",
+      "specificEntity" : "var:container0",
+      "generalEntity" : "var:container"
+    }, {
+      "@type" : "Specialization",
+      "@id" : "var:spec2",
+      "specificEntity" : "var:item0",
+      "generalEntity" : "var:item"
+    } ]
+  } ]
+}

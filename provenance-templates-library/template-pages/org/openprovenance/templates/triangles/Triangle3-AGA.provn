@@ -1,0 +1,20 @@
+document
+prefix vargen <http://openprovenance.org/vargen#>
+prefix tmpl <http://openprovenance.org/ns/tmpl#>
+prefix openprov <https://openprovenance.org/ns/openprov#>
+prefix var <http://openprovenance.org/var#>
+bundle vargen:b
+prefix vargen <http://openprovenance.org/vargen#>
+prefix tmpl <http://openprovenance.org/ns/tmpl#>
+prefix openprov <https://openprovenance.org/ns/openprov#>
+prefix var <http://openprovenance.org/var#>
+
+entity(var:e,[var:eprops = 'var:evalues'])
+entity(var:p)
+activity(var:activity,-,-,[var:aprops = 'var:avalues'])
+agent(var:ag)
+wasGeneratedBy(var:gen;var:e,var:activity,-,[var:gprops = 'var:gvalues', tmpl:time = 'var:gtime'])
+wasAssociatedWith(var:asc;var:activity,var:ag,var:p,[var:ascprops = 'var:ascvalues'])
+wasAttributedTo(var:attr;var:e, var:ag,[var:attrprops = 'var:attrvalues', openprov:association = 'var:asc', openprov:generation = 'var:gen', openprov:activity = 'var:activity'])
+endBundle
+endDocument

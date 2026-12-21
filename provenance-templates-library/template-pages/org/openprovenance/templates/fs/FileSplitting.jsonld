@@ -1,0 +1,102 @@
+{
+  "@context" : [ { }, "https://openprovenance.org/ns/openprov.jsonld" ],
+  "@graph" : [ {
+    "@type" : "Bundle",
+    "@context" : [ {
+      "vargen" : "http://openprovenance.org/vargen#",
+      "tmpl" : "http://openprovenance.org/ns/tmpl#",
+      "var" : "http://openprovenance.org/var#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "openprov" : "https://openprovenance.org/ns/openprov#",
+      "fs" : "http://openprovenance.org/ns/fs#",
+      "prov" : "http://www.w3.org/ns/prov#"
+    }, "https://openprovenance.org/ns/openprov.jsonld" ],
+    "@id" : "vargen:b",
+    "@graph" : [ {
+      "@type" : "Entity",
+      "@id" : "var:file"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:method"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:split_file1",
+      "fs:path" : [ {
+        "@id" : "var:path1"
+      } ],
+      "var:oprops1" : [ {
+        "@id" : "var:ovalues1"
+      } ],
+      "type" : [ "fs:DataFile" ],
+      "fs:filename" : [ {
+        "@id" : "var:filename1"
+      } ]
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:split_file2",
+      "fs:path" : [ {
+        "@id" : "var:path2"
+      } ],
+      "var:oprops2" : [ {
+        "@id" : "var:ovalues2"
+      } ],
+      "type" : [ "fs:DataFile" ],
+      "fs:filename" : [ {
+        "@id" : "var:filename2"
+      } ]
+    }, {
+      "@type" : "Activity",
+      "@id" : "var:splitting",
+      "tmpl:endTime" : [ {
+        "@id" : "var:endTime"
+      } ],
+      "var:aprops" : [ {
+        "@id" : "var:avalues"
+      } ],
+      "type" : [ "fs:SplittingData" ],
+      "tmpl:startTime" : [ {
+        "@id" : "var:startTime"
+      } ]
+    }, {
+      "@type" : "Agent",
+      "@id" : "var:engineer"
+    }, {
+      "@type" : "Usage",
+      "activity" : "var:splitting",
+      "entity" : "var:file"
+    }, {
+      "@type" : "Generation",
+      "entity" : "var:split_file1",
+      "activity" : "var:splitting"
+    }, {
+      "@type" : "Generation",
+      "entity" : "var:split_file2",
+      "activity" : "var:splitting"
+    }, {
+      "@type" : "Derivation",
+      "generatedEntity" : "var:split_file1",
+      "usedEntity" : "var:file",
+      "activity" : "var:splitting"
+    }, {
+      "@type" : "Derivation",
+      "generatedEntity" : "var:split_file2",
+      "usedEntity" : "var:file",
+      "activity" : "var:splitting"
+    }, {
+      "@type" : "Association",
+      "activity" : "var:splitting",
+      "agent" : "var:engineer",
+      "plan" : "var:method"
+    }, {
+      "@type" : "Attribution",
+      "entity" : "var:split_file1",
+      "agent" : "var:engineer",
+      "activity" : [ "var:splitting" ]
+    }, {
+      "@type" : "Attribution",
+      "entity" : "var:split_file2",
+      "agent" : "var:engineer",
+      "activity" : [ "var:splitting" ]
+    } ]
+  } ]
+}

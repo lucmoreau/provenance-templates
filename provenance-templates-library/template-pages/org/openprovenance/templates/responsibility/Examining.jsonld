@@ -1,0 +1,129 @@
+{
+  "@context" : [ {
+    "vargen" : "http://openprovenance.org/vargen#",
+    "tmpl" : "http://openprovenance.org/ns/tmpl#",
+    "resp" : "http://openprovenance.org/ns/responsibility#",
+    "var" : "http://openprovenance.org/var#",
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "openprov" : "https://openprovenance.org/ns/openprov#",
+    "prov" : "http://www.w3.org/ns/prov#"
+  }, "https://openprovenance.org/ns/openprov.jsonld" ],
+  "@graph" : [ {
+    "@type" : "Bundle",
+    "@context" : [ {
+      "vargen" : "http://openprovenance.org/vargen#",
+      "tmpl" : "http://openprovenance.org/ns/tmpl#",
+      "resp" : "http://openprovenance.org/ns/responsibility#",
+      "var" : "http://openprovenance.org/var#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "openprov" : "https://openprovenance.org/ns/openprov#",
+      "prov" : "http://www.w3.org/ns/prov#"
+    }, "https://openprovenance.org/ns/openprov.jsonld" ],
+    "@id" : "vargen:b",
+    "@graph" : [ {
+      "@type" : "Entity",
+      "@id" : "var:e"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:e0"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:e1",
+      "var:eprops1" : [ {
+        "@id" : "var:evalues1"
+      } ]
+    }, {
+      "@type" : "Activity",
+      "@id" : "var:examining",
+      "var:aprops" : [ {
+        "@id" : "var:avalues"
+      } ],
+      "type" : [ "var:ExaminingType" ]
+    }, {
+      "@type" : "Agent",
+      "@id" : "var:agent"
+    }, {
+      "@type" : "Agent",
+      "@id" : "var:instrument"
+    }, {
+      "@type" : "Usage",
+      "@id" : "var:usd1",
+      "activity" : "var:examining",
+      "entity" : "var:e0",
+      "var:uprops1" : [ {
+        "@id" : "var:uvalues1"
+      } ],
+      "role" : [ "openprov:asEntity" ]
+    }, {
+      "@type" : "Generation",
+      "@id" : "var:gen1",
+      "entity" : "var:e1",
+      "activity" : "var:examining",
+      "tmpl:time" : [ {
+        "@id" : "var:time"
+      } ]
+    }, {
+      "@type" : "Derivation",
+      "@id" : "var:der1",
+      "generatedEntity" : "var:e1",
+      "usedEntity" : "var:e0",
+      "activity" : "var:examining",
+      "generation" : "var:gen1",
+      "usage" : "var:usd1",
+      "type" : [ "var:ExaminingType" ],
+      "var:dprops" : [ {
+        "@id" : "var:dvalues"
+      } ]
+    }, {
+      "@type" : "Association",
+      "@id" : "var:asc2",
+      "activity" : "var:examining",
+      "agent" : "var:instrument",
+      "role" : [ "resp:asInstrument" ]
+    }, {
+      "@type" : "Association",
+      "@id" : "var:asc1",
+      "activity" : "var:examining",
+      "agent" : "var:agent",
+      "role" : [ "resp:asAgent" ]
+    }, {
+      "@type" : "Attribution",
+      "@id" : "var:attr2",
+      "entity" : "var:e1",
+      "agent" : "var:instrument",
+      "association" : [ "var:asc2" ],
+      "activity" : [ "var:examining" ],
+      "generation" : [ "var:gen1" ]
+    }, {
+      "@type" : "Attribution",
+      "@id" : "var:attr1",
+      "entity" : "var:e1",
+      "agent" : "var:agent",
+      "association" : [ "var:asc1" ],
+      "activity" : [ "var:examining" ],
+      "generation" : [ "var:gen1" ]
+    }, {
+      "@type" : "Specialization",
+      "@id" : "var:spec1",
+      "specificEntity" : "var:e1",
+      "generalEntity" : "var:e",
+      "previousEntity" : [ "var:e0" ],
+      "specialization" : [ "var:spec0" ],
+      "derivation" : [ "var:der1" ]
+    }, {
+      "@type" : "Specialization",
+      "@id" : "var:spec0",
+      "specificEntity" : "var:e0",
+      "generalEntity" : "var:e"
+    }, {
+      "@type" : "Delegation",
+      "@id" : "var:del",
+      "delegate" : "var:instrument",
+      "responsible" : "var:agent",
+      "activity" : "var:examining",
+      "var:delprops" : [ {
+        "@id" : "var:delvalues"
+      } ]
+    } ]
+  } ]
+}

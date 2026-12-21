@@ -1,0 +1,93 @@
+{
+  "@context" : [ { }, "https://openprovenance.org/ns/openprov.jsonld" ],
+  "@graph" : [ {
+    "@type" : "Bundle",
+    "@context" : [ {
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "ptm" : "http://openprovenance.org/ns/ptm#",
+      "vargen" : "http://openprovenance.org/vargen#",
+      "openprov" : "https://openprovenance.org/ns/openprov#",
+      "prov" : "http://www.w3.org/ns/prov#",
+      "var" : "http://openprovenance.org/var#"
+    }, "https://openprovenance.org/ns/openprov.jsonld" ],
+    "@id" : "vargen:b",
+    "@graph" : [ {
+      "@type" : "Entity",
+      "@id" : "var:template1"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:template2"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:document",
+      "ptm:createdAt" : [ {
+        "@id" : "var:time"
+      } ],
+      "type" : [ "ptm:ProvDocument" ]
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:provenance",
+      "ptm:createdAt" : [ {
+        "@id" : "var:time"
+      } ],
+      "type" : [ "ptm:CompactBindings" ]
+    }, {
+      "@type" : "Activity",
+      "@id" : "vargen:merging",
+      "type" : [ "ptm:MergingTemplates" ]
+    }, {
+      "@type" : "Agent",
+      "@id" : "var:agent"
+    }, {
+      "@type" : "Usage",
+      "activity" : "vargen:merging",
+      "entity" : "var:template1"
+    }, {
+      "@type" : "Usage",
+      "activity" : "vargen:merging",
+      "entity" : "var:template2"
+    }, {
+      "@type" : "Generation",
+      "entity" : "var:document",
+      "activity" : "vargen:merging"
+    }, {
+      "@type" : "Generation",
+      "entity" : "var:provenance",
+      "activity" : "vargen:merging"
+    }, {
+      "@type" : "Derivation",
+      "generatedEntity" : "var:document",
+      "usedEntity" : "var:template1",
+      "activity" : "vargen:merging"
+    }, {
+      "@type" : "Derivation",
+      "generatedEntity" : "var:provenance",
+      "usedEntity" : "var:template1",
+      "activity" : "vargen:merging"
+    }, {
+      "@type" : "Derivation",
+      "generatedEntity" : "var:document",
+      "usedEntity" : "var:template2",
+      "activity" : "vargen:merging"
+    }, {
+      "@type" : "Derivation",
+      "generatedEntity" : "var:provenance",
+      "usedEntity" : "var:template2",
+      "activity" : "vargen:merging"
+    }, {
+      "@type" : "Association",
+      "activity" : "vargen:merging",
+      "agent" : "var:agent"
+    }, {
+      "@type" : "Attribution",
+      "entity" : "var:document",
+      "agent" : "var:agent",
+      "activity" : [ "vargen:merging" ]
+    }, {
+      "@type" : "Attribution",
+      "entity" : "var:provenance",
+      "agent" : "var:agent",
+      "activity" : [ "vargen:merging" ]
+    } ]
+  } ]
+}

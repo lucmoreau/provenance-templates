@@ -1,0 +1,162 @@
+{
+  "@context" : [ { }, "https://openprovenance.org/ns/openprov.jsonld" ],
+  "@graph" : [ {
+    "@type" : "Bundle",
+    "@context" : [ {
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "vargen" : "http://openprovenance.org/vargen#",
+      "tmpl" : "http://openprovenance.org/ns/tmpl#",
+      "openprov" : "https://openprovenance.org/ns/openprov#",
+      "prov" : "http://www.w3.org/ns/prov#",
+      "var" : "http://openprovenance.org/var#"
+    }, "https://openprovenance.org/ns/openprov.jsonld" ],
+    "@id" : "vargen:b",
+    "@graph" : [ {
+      "@type" : "Entity",
+      "@id" : "var:input1"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:input2"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:plan"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:output1",
+      "var:oprops1" : [ {
+        "@id" : "var:ovalues1"
+      } ],
+      "type" : [ "var:otype1" ]
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:output2",
+      "var:oprops2" : [ {
+        "@id" : "var:ovalues2"
+      } ],
+      "type" : [ "var:otype2" ]
+    }, {
+      "@type" : "Activity",
+      "@id" : "var:transforming",
+      "tmpl:endTime" : [ {
+        "@id" : "var:end"
+      } ],
+      "var:aprops" : [ {
+        "@id" : "var:avalues"
+      } ],
+      "type" : [ "var:atype" ],
+      "tmpl:startTime" : [ {
+        "@id" : "var:start"
+      } ]
+    }, {
+      "@type" : "Agent",
+      "@id" : "var:agent"
+    }, {
+      "@type" : "Usage",
+      "@id" : "var:usd1",
+      "activity" : "var:transforming",
+      "entity" : "var:input1",
+      "var:uprops1" : [ {
+        "@id" : "var:uvalues1"
+      } ]
+    }, {
+      "@type" : "Usage",
+      "@id" : "var:usd2",
+      "activity" : "var:transforming",
+      "entity" : "var:input2",
+      "var:uprops2" : [ {
+        "@id" : "var:uvalues2"
+      } ]
+    }, {
+      "@type" : "Generation",
+      "@id" : "var:gen1",
+      "entity" : "var:output1",
+      "activity" : "var:transforming",
+      "var:gprops1" : [ {
+        "@id" : "var:gvalues1"
+      } ]
+    }, {
+      "@type" : "Generation",
+      "@id" : "var:gen2",
+      "entity" : "var:output2",
+      "activity" : "var:transforming",
+      "var:gprops2" : [ {
+        "@id" : "var:gvalues2"
+      } ]
+    }, {
+      "@type" : "Derivation",
+      "@id" : "var:der1",
+      "generatedEntity" : "var:output1",
+      "usedEntity" : "var:input1",
+      "activity" : "var:transforming",
+      "generation" : "var:gen1",
+      "usage" : "var:usd1",
+      "var:dprops1" : [ {
+        "@id" : "var:dvalues1"
+      } ]
+    }, {
+      "@type" : "Derivation",
+      "@id" : "var:der2",
+      "generatedEntity" : "var:output2",
+      "usedEntity" : "var:input1",
+      "activity" : "var:transforming",
+      "generation" : "var:gen2",
+      "usage" : "var:usd1",
+      "var:dprops2" : [ {
+        "@id" : "var:dvalues2"
+      } ]
+    }, {
+      "@type" : "Derivation",
+      "@id" : "var:der3",
+      "generatedEntity" : "var:output1",
+      "usedEntity" : "var:input2",
+      "activity" : "var:transforming",
+      "generation" : "var:gen1",
+      "usage" : "var:usd2",
+      "var:dprops3" : [ {
+        "@id" : "var:dvalues3"
+      } ]
+    }, {
+      "@type" : "Derivation",
+      "@id" : "var:der4",
+      "generatedEntity" : "var:output2",
+      "usedEntity" : "var:input2",
+      "activity" : "var:transforming",
+      "generation" : "var:gen2",
+      "usage" : "var:usd2",
+      "var:dprops4" : [ {
+        "@id" : "var:dvalues4"
+      } ]
+    }, {
+      "@type" : "Association",
+      "@id" : "var:asc",
+      "activity" : "var:transforming",
+      "agent" : "var:agent",
+      "plan" : "var:plan",
+      "var:ascprops" : [ {
+        "@id" : "var:ascvalues"
+      } ]
+    }, {
+      "@type" : "Attribution",
+      "@id" : "var:attr1",
+      "entity" : "var:output1",
+      "agent" : "var:agent",
+      "association" : [ "var:asc" ],
+      "var:attrprops1" : [ {
+        "@id" : "var:attrvalues1"
+      } ],
+      "activity" : [ "var:transforming" ],
+      "generation" : [ "var:gen1" ]
+    }, {
+      "@type" : "Attribution",
+      "@id" : "var:attr2",
+      "entity" : "var:output2",
+      "agent" : "var:agent",
+      "association" : [ "var:asc" ],
+      "activity" : [ "var:transforming" ],
+      "generation" : [ "var:gen2" ],
+      "var:attrprops2" : [ {
+        "@id" : "var:attrvalues2"
+      } ]
+    } ]
+  } ]
+}

@@ -1,0 +1,84 @@
+{
+  "@context" : [ { }, "https://openprovenance.org/ns/openprov.jsonld" ],
+  "@graph" : [ {
+    "@type" : "Bundle",
+    "@context" : [ {
+      "vargen" : "http://openprovenance.org/vargen#",
+      "tmpl" : "http://openprovenance.org/ns/tmpl#",
+      "var" : "http://openprovenance.org/var#",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "openprov" : "https://openprovenance.org/ns/openprov#",
+      "fs" : "http://openprovenance.org/ns/fs#",
+      "prov" : "http://www.w3.org/ns/prov#"
+    }, "https://openprovenance.org/ns/openprov.jsonld" ],
+    "@id" : "vargen:b",
+    "@graph" : [ {
+      "@type" : "Entity",
+      "@id" : "var:file"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:method"
+    }, {
+      "@type" : "Entity",
+      "@id" : "var:transformed_file",
+      "fs:path" : [ {
+        "@id" : "var:path"
+      } ],
+      "var:oprops" : [ {
+        "@id" : "var:ovalues"
+      } ],
+      "fs:createdAt" : [ {
+        "@id" : "var:time"
+      } ],
+      "type" : [ "fs:DataFile" ],
+      "fs:filename" : [ {
+        "@id" : "var:filename"
+      } ]
+    }, {
+      "@type" : "Activity",
+      "@id" : "var:transforming",
+      "tmpl:endTime" : [ {
+        "@id" : "var:endTime"
+      } ],
+      "var:aprops" : [ {
+        "@id" : "var:avalues"
+      } ],
+      "type" : [ "fs:TransformingData" ],
+      "tmpl:startTime" : [ {
+        "@id" : "var:startTime"
+      } ]
+    }, {
+      "@type" : "Agent",
+      "@id" : "var:engineer"
+    }, {
+      "@type" : "Usage",
+      "activity" : "var:transforming",
+      "entity" : "var:file"
+    }, {
+      "@type" : "Generation",
+      "@id" : "var:gen",
+      "entity" : "var:transformed_file",
+      "activity" : "var:transforming"
+    }, {
+      "@type" : "Derivation",
+      "generatedEntity" : "var:transformed_file",
+      "usedEntity" : "var:file",
+      "activity" : "var:transforming",
+      "generation" : "var:gen"
+    }, {
+      "@type" : "Association",
+      "@id" : "var:asc",
+      "activity" : "var:transforming",
+      "agent" : "var:engineer",
+      "plan" : "var:method"
+    }, {
+      "@type" : "Attribution",
+      "@id" : "var:attr",
+      "entity" : "var:transformed_file",
+      "agent" : "var:engineer",
+      "association" : [ "var:asc" ],
+      "activity" : [ "var:transforming" ],
+      "generation" : [ "var:gen" ]
+    } ]
+  } ]
+}

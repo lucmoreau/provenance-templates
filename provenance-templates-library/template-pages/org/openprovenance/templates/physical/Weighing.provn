@@ -1,0 +1,29 @@
+document
+prefix openprov <https://openprovenance.org/ns/openprov#>
+prefix provext <https://openprovenance.org/ns/provext#>
+bundle vargen:b
+prefix vargen <http://openprovenance.org/vargen#>
+prefix phys <http://openprovenance.org/ns/phys#>
+prefix tmpl <http://openprovenance.org/ns/tmpl#>
+prefix openprov <https://openprovenance.org/ns/openprov#>
+prefix var <http://openprovenance.org/var#>
+prefix resp <http://openprovenance.org/ns/responsibility#>
+
+entity(var:item)
+entity(var:item0)
+entity(var:item1,[phys:lkw = 'var:weight', phys:massUnit = 'var:unit', var:iprops1 = 'var:ivalues1'])
+activity(var:weighing,-,-,[prov:type = 'phys:Weighing'])
+agent(var:agent)
+agent(var:scale)
+used(var:weighing,var:item0,-,[prov:role = 'openprov:asEntity'])
+wasGeneratedBy(var:item1,var:weighing,-,[tmpl:time = 'var:time'])
+wasDerivedFrom(var:item1, var:item0, var:weighing, -, -,[prov:type = 'phys:Weighing'])
+wasAssociatedWith(var:weighing,var:scale,-,[prov:role = 'resp:asInstrument'])
+wasAssociatedWith(var:weighing,var:agent,-,[prov:role = 'resp:asAgent'])
+wasAttributedTo(var:item1, var:scale,[openprov:activity = 'var:weighing'])
+wasAttributedTo(var:item1, var:agent,[openprov:activity = 'var:weighing'])
+provext:specializationOf(var:item1,var:item,[openprov:previousEntity = 'var:item0'])
+specializationOf(var:item0,var:item)
+actedOnBehalfOf(var:scale,var:agent,var:weighing)
+endBundle
+endDocument

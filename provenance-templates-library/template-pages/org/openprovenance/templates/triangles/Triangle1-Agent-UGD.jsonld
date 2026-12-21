@@ -1,0 +1,69 @@
+{
+  "@context" : [ {
+    "xsd" : "http://www.w3.org/2001/XMLSchema#",
+    "vargen" : "http://openprovenance.org/vargen#",
+    "tmpl" : "http://openprovenance.org/ns/tmpl#",
+    "prov" : "http://www.w3.org/ns/prov#",
+    "var" : "http://openprovenance.org/var#"
+  }, "https://openprovenance.org/prov-jsonld/context.jsonld" ],
+  "@graph" : [ {
+    "@type" : "Bundle",
+    "@context" : [ {
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "vargen" : "http://openprovenance.org/vargen#",
+      "tmpl" : "http://openprovenance.org/ns/tmpl#",
+      "prov" : "http://www.w3.org/ns/prov#",
+      "var" : "http://openprovenance.org/var#"
+    }, "https://openprovenance.org/prov-jsonld/context.jsonld" ],
+    "@id" : "vargen:b",
+    "@graph" : [ {
+      "@type" : "Activity",
+      "@id" : "var:activity",
+      "var:aprops" : [ {
+        "@id" : "var:avalues"
+      } ]
+    }, {
+      "@type" : "Agent",
+      "@id" : "var:ag0"
+    }, {
+      "@type" : "Agent",
+      "@id" : "var:ag1",
+      "var:agprops1" : [ {
+        "@id" : "var:agvalues1"
+      } ]
+    }, {
+      "@type" : "Usage",
+      "@id" : "var:usd",
+      "activity" : "var:activity",
+      "entity" : "var:ag0",
+      "var:uprops" : [ {
+        "@id" : "var:uvalues"
+      } ],
+      "tmpl:time" : [ {
+        "@id" : "var:utime"
+      } ]
+    }, {
+      "@type" : "Generation",
+      "@id" : "var:gen",
+      "entity" : "var:ag1",
+      "activity" : "var:activity",
+      "var:gprops" : [ {
+        "@id" : "var:gvalues"
+      } ],
+      "tmpl:time" : [ {
+        "@id" : "var:gtime"
+      } ]
+    }, {
+      "@type" : "Derivation",
+      "@id" : "var:der",
+      "generatedEntity" : "var:ag1",
+      "usedEntity" : "var:ag0",
+      "activity" : "var:activity",
+      "generation" : "var:gen",
+      "usage" : "var:usd",
+      "var:dprops" : [ {
+        "@id" : "var:dvalues"
+      } ]
+    } ]
+  } ]
+}

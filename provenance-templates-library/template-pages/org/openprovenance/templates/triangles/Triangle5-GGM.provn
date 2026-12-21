@@ -1,0 +1,20 @@
+document
+prefix vargen <http://openprovenance.org/vargen#>
+prefix tmpl <http://openprovenance.org/ns/tmpl#>
+prefix var <http://openprovenance.org/var#>
+prefix openprov <https://openprovenance.org/ns/openprov#>
+prefix provext <https://openprovenance.org/ns/provext#>
+bundle vargen:b
+prefix vargen <http://openprovenance.org/vargen#>
+prefix tmpl <http://openprovenance.org/ns/tmpl#>
+prefix openprov <https://openprovenance.org/ns/openprov#>
+prefix var <http://openprovenance.org/var#>
+
+entity(var:item,[var:iprops = 'var:ivalues'])
+entity(var:collection,[var:cprops = 'var:cvalues'])
+activity(var:adding,-,-,[var:aprops = 'var:avalues', tmpl:startTime = 'var:startTime', tmpl:endTime = 'var:endTime'])
+wasGeneratedBy(var:gen1;var:collection,var:adding,-,[prov:role = 'openprov:asCollection', var:gprops1 = 'var:gvalues1', tmpl:time = 'var:gtime'])
+wasGeneratedBy(var:gen0;var:item,var:adding,-,[prov:role = 'openprov:asMember', var:gprops0 = 'var:gvalues0', tmpl:time = 'var:gtime'])
+provext:hadMember(var:mem;var:collection,var:item,[var:mprops = 'var:mvalues', openprov:itemGeneration = 'var:gen0', openprov:collectionGeneration = 'var:gen1', openprov:activity = 'var:adding'])
+endBundle
+endDocument
