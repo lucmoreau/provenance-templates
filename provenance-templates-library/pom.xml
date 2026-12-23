@@ -1292,6 +1292,9 @@
                                     <directory>${project.build.directory}/js</directory>
                                 </js>
                                 <js>
+                                    <directory>${project.build.directory}/generated-js</directory>
+                                </js>
+                                <js>
                                     <directory>${project.build.directory}/${package.name}/${package.name.cli}/src/main/js</directory>
                                 </js>
                             </js>
