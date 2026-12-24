@@ -9,8 +9,8 @@
         "atype" :                   [[ {"@id" : "fs:SelectingData"}]],
         "start" :                   [  {"@id" : "var:start"}],
         "end" :                     [  {"@id" : "var:end"}],
-        "oprops":                   [[ {"@id": "fs:filename"},  {"@id" : "fs:path"},  {"@id" : "var:oprops"}  ]],
-        "ovalues":                  [[ {"@id": "var:filename"}, {"@id" : "var:path"}, {"@id" : "var:ovalues"} ]],
+        "oprops":                   [[ {"@id": "fs:createdAt"}, {"@id": "fs:filename"},  {"@id" : "fs:path"},  {"@id" : "var:oprops"}  ]],
+        "ovalues":                  [[ {"@id": "var:time"},     {"@id": "var:filename"}, {"@id" : "var:path"}, {"@id" : "var:ovalues"} ]],
 
         "aprops":                   [{"@id" : "var:aprops"}],
         "avalues":                  [{"@id" : "var:avalues"}],

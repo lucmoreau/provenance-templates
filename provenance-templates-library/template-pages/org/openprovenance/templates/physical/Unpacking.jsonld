@@ -142,6 +142,10 @@
       "@id" : "var:spec2",
       "specificEntity" : "var:item0",
       "generalEntity" : "var:item"
+    }, {
+      "@type" : "Membership",
+      "collection" : "var:container0",
+      "entity" : [ "var:item0" ]
     } ]
   } ]
 }

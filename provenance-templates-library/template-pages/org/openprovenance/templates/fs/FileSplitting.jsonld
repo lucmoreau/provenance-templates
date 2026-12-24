@@ -27,6 +27,9 @@
       "var:oprops1" : [ {
         "@id" : "var:ovalues1"
       } ],
+      "fs:createdAt" : [ {
+        "@id" : "var:time"
+      } ],
       "type" : [ "fs:DataFile" ],
       "fs:filename" : [ {
         "@id" : "var:filename1"
@@ -36,6 +39,9 @@
       "@id" : "var:split_file2",
       "fs:path" : [ {
         "@id" : "var:path2"
+      } ],
+      "fs:createdAt" : [ {
+        "@id" : "var:time"
       } ],
       "var:oprops2" : [ {
         "@id" : "var:ovalues2"

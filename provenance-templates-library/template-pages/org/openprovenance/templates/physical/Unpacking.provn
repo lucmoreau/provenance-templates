@@ -32,5 +32,6 @@ provext:specializationOf(var:spec1;var:container1,var:container,[openprov:previo
 provext:specializationOf(var:spec3;var:item1,var:item,[openprov:previousEntity = 'var:item0', openprov:specialization = 'var:spec2', openprov:derivation = 'var:der3'])
 provext:specializationOf(var:spec0;var:container0,var:container)
 provext:specializationOf(var:spec2;var:item0,var:item)
+hadMember(var:container0,var:item0)
 endBundle
 endDocument

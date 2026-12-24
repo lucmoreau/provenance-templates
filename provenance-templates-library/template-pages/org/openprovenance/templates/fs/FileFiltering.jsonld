@@ -27,6 +27,9 @@
       "var:oprops" : [ {
         "@id" : "var:ovalues"
       } ],
+      "fs:createdAt" : [ {
+        "@id" : "var:time"
+      } ],
       "type" : [ "fs:DataFile" ],
       "fs:filename" : [ {
         "@id" : "var:filename"

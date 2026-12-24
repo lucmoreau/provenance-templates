@@ -9,8 +9,8 @@ prefix var <http://openprovenance.org/var#>
 
 entity(var:file)
 entity(var:method)
-entity(var:split_file1,[prov:type = 'fs:DataFile', fs:filename = 'var:filename1', fs:path = 'var:path1', var:oprops1 = 'var:ovalues1'])
-entity(var:split_file2,[prov:type = 'fs:DataFile', fs:filename = 'var:filename2', fs:path = 'var:path2', var:oprops2 = 'var:ovalues2'])
+entity(var:split_file1,[prov:type = 'fs:DataFile', fs:createdAt = 'var:time', fs:filename = 'var:filename1', fs:path = 'var:path1', var:oprops1 = 'var:ovalues1'])
+entity(var:split_file2,[prov:type = 'fs:DataFile', fs:createdAt = 'var:time', fs:filename = 'var:filename2', fs:path = 'var:path2', var:oprops2 = 'var:ovalues2'])
 activity(var:splitting,-,-,[prov:type = 'fs:SplittingData', tmpl:endTime = 'var:end', var:aprops = 'var:avalues', tmpl:startTime = 'var:start'])
 agent(var:engineer)
 used(var:splitting,var:file,-)

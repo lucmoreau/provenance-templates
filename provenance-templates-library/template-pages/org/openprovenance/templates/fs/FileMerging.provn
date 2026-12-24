@@ -10,7 +10,7 @@ prefix var <http://openprovenance.org/var#>
 entity(var:infile1)
 entity(var:infile2)
 entity(var:method)
-entity(var:outfile,[prov:type = 'fs:DataFile', fs:filename = 'var:filename', fs:path = 'var:path', var:oprops = 'var:ovalues'])
+entity(var:outfile,[prov:type = 'fs:DataFile', fs:createdAt = 'var:time', fs:filename = 'var:filename', fs:path = 'var:path', var:oprops = 'var:ovalues'])
 activity(var:merging,-,-,[prov:type = 'fs:MergingData', tmpl:endTime = 'var:end', var:aprops = 'var:avalues', tmpl:startTime = 'var:start'])
 agent(var:engineer)
 used(var:merging,var:infile1,-)
