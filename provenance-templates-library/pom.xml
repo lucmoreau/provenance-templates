@@ -1870,29 +1870,6 @@
                         </configuration>
                     </execution>
 
-                    <!--
-                    <execution>
-                        <id>js-fs-run-workflow</id>
-                        <phase>test</phase>
-                        <goals>
-                            <goal>exec</goal>
-                        </goals>
-                        <configuration>
-                            <executable>node</executable>
-
-                            <arguments>
-                                <argument>src/test/js/jsweet_run_workflow.js</argument>
-                                <argument>local</argument>
-                            </arguments>
-                            <workingDirectory>${project.basedir}</workingDirectory>
-
-                            <successCodes>
-                                <successCode>0</successCode>
-                            </successCodes>
-                        </configuration>
-                    </execution>
-
-        -->
                 </executions>
             </plugin>
 
@@ -1943,42 +1920,6 @@
                         </configuration>
                     </execution>
 
-                    <!--
-                    <execution>
-                        <id>check-java12-exists</id>
-                        <phase>generate-sources</phase>
-                        <goals>
-                            <goal>run</goal>
-                        </goals>
-                        <configuration>
-                            <target>
-                                <available file="${java12.home}" type="dir" property="java12Exists" />
-                            </target>
-                            <exportAntProperties>true</exportAntProperties>
-                        </configuration>
-                    </execution>
-                    -->
-
-                    <!--
-                    <execution>
-                        <id>antrun-jsweet</id>
-                        <phase>generate-sources</phase>
-                        <goals>
-                            <goal>run</goal>
-                        </goals>
-                        <configuration>
-                            <target>
-                                <echo message="Running JSweet Maven build with MAVEN_OPTS" />
-                                <exec executable="mvn">
-                                    <env key="MAVEN_OPTS" value="- -add-opens jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED - -add-opens jdk.compiler/com.sun.tools.javac.code=ALL-UNNAMED - -add-opens jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED - add-opens jdk.compiler/com.sun.tools.javac.model=ALL-UNNAMED - -add-opens jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED - -add-opens jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED - -add-opens jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED" />
-                                    <arg value="-f" />
-                                    <arg value="pom-jsweet.xml" />
-                                    <arg value="jsweet:jsweet" />
-                                </exec>
-                            </target>
-                        </configuration>
-                    </execution>
-                    -->
                 </executions>
             </plugin>
 
@@ -2019,85 +1960,6 @@
 
                 </executions>
             </plugin>
-
-
-            <!--
-                   <execution>
-                       <id>resources</id>
-                       <phase>generate-sources</phase>
-                       <goals>
-                           <goal>add-resource</goal>
-                       </goals>
-                       <configuration>
-                           <resources>
-                               <resource>
-                                   <directory>${project.build.directory}/resources</directory>
-                                   <targetPath />
-                               </resource>
-
-                               <resource>
-                                   <directory>${project.build.directory}/js</directory>
-                                   <targetPath>${meta-inf.webjars}/js</targetPath>
-                               </resource>
-                               <resource>
-                                   <directory>${project.build.directory}/${package.name}/${package.name.cli}/src/main/js</directory>
-                                   <targetPath>${meta-inf.webjars}/js</targetPath>
-                               </resource>
-                               <resource>
-                                   <directory>${project.build.directory}/ts</directory>
-                                   <targetPath>${meta-inf.webjars}/ts</targetPath>
-                               </resource>
-                               <resource>
-                                   <directory>${project.build.directory}/bindings</directory>
-                                   <targetPath>${meta-inf.webjars}/bindings</targetPath>
-                               </resource>
-                               <resource>
-                                   <directory>${project.build.directory}/prov-template-library/templates</directory>
-                                   <targetPath>${meta-inf.webjars}/templates</targetPath>
-                               </resource>
-                               <resource>
-                                   <directory>${project.build.directory}/prov-template-library/mbindings</directory>
-                                   <targetPath>${meta-inf.webjars}/mbindings</targetPath>
-                               </resource>
-
-                               <resource>
-                                   <directory>${project.build.directory}/${package.name}/${package.name.cli}/src/main/css</directory>
-                                   <targetPath>${meta-inf.webjars}/css</targetPath>
-                                   <includes>
-                                       <include>*.css</include>
-                                   </includes>
-                               </resource>
-
-                               <resource>
-                                   <directory>${project.build.directory}/${package.name}/${package.name.cli}/src/main/resources</directory>
-                                   <targetPath>${meta-inf.webjars}/schema</targetPath>
-                                   <includes>
-                                       <include>*.json</include>
-                                   </includes>
-                               </resource>
-
-                               <resource>
-                                   <directory>${project.build.directory}/${package.name}/${package.name.cli}/src/main/resources</directory>
-                                   <targetPath>${meta-inf.webjars}/sql</targetPath>
-                                   <includes>
-                                       <include>*.sql</include>
-                                   </includes>
-                               </resource>
-
-
-                               <resource>
-                                   <directory>${project.build.directory}/${package.name}/${package.name.cli}/src/main/resources/${meta-inf-prefix}/${package.name.cli}/${prov.toolbox.version}/html</directory>
-                                   <targetPath>${meta-inf.webjars}/html</targetPath>
-                                   <includes>
-                                       <include>*.html</include>
-                                   </includes>
-                               </resource>
-
-         </resources>
-     </configuration>
- </execution>
- -->
-
 
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
