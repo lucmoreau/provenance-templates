@@ -23,7 +23,7 @@
 
         <!-- provtoolbox -->
 
-        <prov.toolbox.version>2.6.1</prov.toolbox.version>
+        <prov.toolbox.version>2.7.0-SNAPSHOT</prov.toolbox.version>
 
         <package.name>transport_template_library</package.name>
         <package.name.cli>${package.name}_cli</package.name.cli>
@@ -1287,15 +1287,11 @@
                                     <directory>${project.basedir}/src/main/resources/cbindings</directory>
                                 </cbindings>
                             </cbindings>
+                            <!-- the compiler's own JavaScript (javascript_dir), with past-bundle.js and TemplateManager.js; the
+                                 folders of JSweet (target/js, target/ts, the client's src/main/js) are gone with it -->
                             <js>
                                 <js>
-                                    <directory>${project.build.directory}/js</directory>
-                                </js>
-                                <js>
                                     <directory>${project.build.directory}/generated-js</directory>
-                                </js>
-                                <js>
-                                    <directory>${project.build.directory}/${package.name}/${package.name.cli}/src/main/js</directory>
                                 </js>
                             </js>
                             <css>
@@ -1303,11 +1299,6 @@
                                     <directory>${project.build.directory}/${package.name}/${package.name.cli}/src/main/css</directory>
                                 </css>
                             </css>
-                            <ts>
-                                <ts>
-                                    <directory>${project.build.directory}/ts</directory>
-                                </ts>
-                            </ts>
                             <schema>
                                 <schema>
                                     <directory>${project.build.directory}/${package.name}/${package.name.cli}/src/main/resources</directory>
@@ -1952,6 +1943,7 @@
                         </configuration>
                     </execution>
 
+                    <!--
                     <execution>
                         <id>check-java12-exists</id>
                         <phase>generate-sources</phase>
@@ -1965,7 +1957,9 @@
                             <exportAntProperties>true</exportAntProperties>
                         </configuration>
                     </execution>
+                    -->
 
+                    <!--
                     <execution>
                         <id>antrun-jsweet</id>
                         <phase>generate-sources</phase>
@@ -1976,7 +1970,7 @@
                             <target>
                                 <echo message="Running JSweet Maven build with MAVEN_OPTS" />
                                 <exec executable="mvn">
-                                    <env key="MAVEN_OPTS" value="--add-opens jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED --add-opens jdk.compiler/com.sun.tools.javac.code=ALL-UNNAMED --add-opens jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED --add-opens jdk.compiler/com.sun.tools.javac.model=ALL-UNNAMED --add-opens jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED --add-opens jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED --add-opens jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED" />
+                                    <env key="MAVEN_OPTS" value="- -add-opens jdk.compiler/com.sun.tools.javac.api=ALL-UNNAMED - -add-opens jdk.compiler/com.sun.tools.javac.code=ALL-UNNAMED - -add-opens jdk.compiler/com.sun.tools.javac.file=ALL-UNNAMED - add-opens jdk.compiler/com.sun.tools.javac.model=ALL-UNNAMED - -add-opens jdk.compiler/com.sun.tools.javac.parser=ALL-UNNAMED - -add-opens jdk.compiler/com.sun.tools.javac.tree=ALL-UNNAMED - -add-opens jdk.compiler/com.sun.tools.javac.util=ALL-UNNAMED" />
                                     <arg value="-f" />
                                     <arg value="pom-jsweet.xml" />
                                     <arg value="jsweet:jsweet" />
@@ -1984,6 +1978,7 @@
                             </target>
                         </configuration>
                     </execution>
+                    -->
                 </executions>
             </plugin>
 
